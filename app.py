@@ -2716,6 +2716,12 @@ def apply_brand_theme():
     .vh-erm-count{color:#ffc9b0;font-size:.68rem;margin-top:2px}
     .vh-erm-card{background:#fff6f1;border:1px solid #f1b89c;border-radius:6px;padding:4px 5px;margin-bottom:4px;font-size:.68rem;line-height:1.2;color:#00191d;cursor:help}
     .vh-erm-card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:2px}
+    .vh-erm-card-own{background:#fde2d4;border:1px solid #d94b18;border-left:4px solid #00191d}
+    .vh-erm-card-ext{background:#fff;border:1px dashed #b8c7cb;color:#3d4f53}
+    .vh-erm-owner{display:inline-block;margin-left:5px;background:#00222a;color:#fff;border-radius:3px;padding:0 4px;font-size:.6rem;font-weight:700;letter-spacing:.03em}
+    .vh-erm-key{display:inline-block;width:18px;height:11px;border-radius:2px;margin:0 4px -1px 0}
+    .vh-erm-key-own{background:#fde2d4;border:1px solid #d94b18;border-left:3px solid #00191d}
+    .vh-erm-key-ext{background:#fff;border:1px dashed #b8c7cb}
     .vh-erm-id{font-weight:700}
     .vh-erm-score{border-radius:4px;padding:0 5px;font-weight:700;font-size:.68rem}
     .vh-erm-iso{color:#8a3a18;font-size:.62rem;margin-top:2px}
@@ -3150,21 +3156,24 @@ def render_value_hierarchy(processes=None, risks=None, controls=None, actions=No
                    "How risks are run step by step: About IMERS → IV-B · Risk process map.")
 
         def risks_for_pillar(pillar_number, pillar_code):
-            if scored_risks_df.empty:
+            src = card_df
+            if src.empty:
                 return pd.DataFrame()
             frames = []
-            if "Level 3 drivers" in scored_risks_df.columns:
-                driver_mask = scored_risks_df["Level 3 drivers"].astype(str).apply(
+            if "Level 3 drivers" in src.columns:
+                driver_mask = src["Level 3 drivers"].astype(str).apply(
                     lambda value, n=pillar_number: any(
                         ref.startswith(f"3.{n}.") for ref in split_refs(value)
                     )
                 )
-                by_driver = scored_risks_df.loc[driver_mask]
+                by_driver = src.loc[driver_mask]
                 if not by_driver.empty:
                     frames.append(by_driver)
-            if "Value pillars" in scored_risks_df.columns:
-                pillar_mask = scored_risks_df["Value pillars"].astype(str).str.contains(pillar_code, na=False)
-                by_pillar = scored_risks_df.loc[pillar_mask]
+            if "Value pillars" in src.columns:
+                # Pillar-only placement just for risks with no Level III driver at all.
+                no_driver = src["Level 3 drivers"].astype(str).apply(lambda v: not split_refs(v)) if "Level 3 drivers" in src.columns else True
+                pillar_mask = src["Value pillars"].astype(str).str.contains(pillar_code, na=False) & no_driver
+                by_pillar = src.loc[pillar_mask]
                 if not by_pillar.empty:
                     frames.append(by_pillar)
             if not frames:
@@ -3201,8 +3210,12 @@ def render_value_hierarchy(processes=None, risks=None, controls=None, actions=No
             procs = split_refs(risk_row.get("Processes", ""))
             tip = "; ".join(process_label_by_id.get(pid, pid) for pid in procs) if procs else "Not yet linked to an ISO process"
             iso = ", ".join(procs) if procs else "no ISO process yet"
-            return (f'<div class="vh-erm-card" title="ISO process coverage: {escape(tip)}">'
-                    f'<div class="vh-erm-card-top"><span class="vh-erm-id">{escape(rid)}</span>'
+            own_card = bool(risk_row.get("_own", True))
+            ev_fn = effective_evaluator(risk_row.get("Evaluator function", ""))
+            owner_badge = "" if own_card else f'<span class="vh-erm-owner" title="Evaluated by {escape(FUNCTION_HEAD.get(ev_fn, ""))}">{escape(CLEVEL_TITLE.get(ev_fn, ev_fn))}</span>'
+            cls = "vh-erm-card vh-erm-card-own" if own_card else "vh-erm-card vh-erm-card-ext"
+            return (f'<div class="{cls}" title="ISO process coverage: {escape(tip)}">'
+                    f'<div class="vh-erm-card-top"><span class="vh-erm-id">{escape(rid)}{owner_badge}</span>'
                     + (f'<span class="vh-erm-score" style="background:{bg};color:{ink}">{escape(sc)}</span>' if sc else '') + '</div>'
                     f'<div class="vh-erm-title">{escape(title)}</div>'
                     f'<div class="vh-erm-iso">ISO: {escape(iso)}</div></div>')
@@ -3223,9 +3236,24 @@ def render_value_hierarchy(processes=None, risks=None, controls=None, actions=No
             if _all_risks.empty:
                 return _all_risks
             m = _all_risks.apply(lambda r: any(x.startswith(f"3.{pillar_number}.") for x in split_refs(r.get("Level 3 drivers", "")))
-                                 or pillar_code in str(r.get("Value pillars", "")), axis=1)
+                                 or (not split_refs(r.get("Level 3 drivers", "")) and pillar_code in str(r.get("Value pillars", ""))), axis=1)
             sub = _all_risks.loc[m]
             return sub.drop_duplicates(subset=["Risk ID"]) if "Risk ID" in sub.columns else sub
+        _own_ids = set(scored_risks_df["Risk ID"].astype(str)) if not scored_risks_df.empty and "Risk ID" in scored_risks_df.columns else set()
+        if not _all_risks.empty and "Risk ID" in _all_risks.columns:
+            _cov_mask = _all_risks.apply(lambda r: any(pid in own_pids for pid in split_refs(r.get("Processes", ""))), axis=1)
+            _cov = _all_risks.loc[_cov_mask & ~_all_risks["Risk ID"].astype(str).isin(_own_ids)]
+            _cov = scored(_cov.drop(columns=["Source unit"], errors="ignore")) if not _cov.empty else _cov
+        else:
+            _cov = pd.DataFrame()
+        _own_df = scored_risks_df.copy() if not scored_risks_df.empty else pd.DataFrame()
+        if not _own_df.empty:
+            _own_df["_own"] = True
+        if not _cov.empty:
+            _cov = _cov.copy()
+            _cov["_own"] = False
+        card_df = pd.concat([f for f in (_own_df, _cov) if not f.empty], ignore_index=True) if (not _own_df.empty or not _cov.empty) else pd.DataFrame()
+        _ct = CLEVEL_TITLE.get(next((fn for fn, k in _function_primary_register().items() if k == ACTIVE_REGISTER_KEY), ""), "this department")
         if not _all_risks.empty and "Risk ID" in _all_risks.columns:
             _uniq = _all_risks.drop_duplicates(subset=["Risk ID"])
         else:
@@ -3236,7 +3264,8 @@ def render_value_hierarchy(processes=None, risks=None, controls=None, actions=No
         parts = ['<div class="vh-l5-erm-pane"><div class="vh-l5-pane-title">'
                  f'Risks by pillar and Level III driver · {n_ent} risks in all registers · '
                  f'{n_ent_cov} covered by {own_lbl} ({pct_ent} %)</div>',
-                 f'<div class="vh-erm-legend" style="margin:0 0 6px 0">Cards below show the {total_risks} risks in this register.</div>',
+                 f'<div class="vh-erm-legend" style="margin:0 0 6px 0"><span class="vh-erm-key vh-erm-key-own"></span><b>Dark card</b> = the {len(_own_ids)} risks {escape(_ct)} evaluates &nbsp;·&nbsp; '
+                 f'<span class="vh-erm-key vh-erm-key-ext"></span><b>Light card</b> + badge = {len(_cov)} risks other executives evaluate that {escape(own_lbl)} help mitigate</div>',
                  '<div class="vh-erm5-grid">']
         for pillar_number, pillar_name in pillar_lookup.items():
             pillar_code, pillar_description = pillar_name.split(" · ", 1)

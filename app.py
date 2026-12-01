@@ -2717,11 +2717,12 @@ def apply_brand_theme():
     .vh-erm-card{background:#fff6f1;border:1px solid #f1b89c;border-radius:6px;padding:4px 5px;margin-bottom:4px;font-size:.68rem;line-height:1.2;color:#00191d;cursor:help}
     .vh-erm-card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:2px}
     .vh-erm-card-own{background:#fde2d4;border:1px solid #d94b18;border-left:4px solid #00191d}
-    .vh-erm-card-ext{background:#fff;border:1px dashed #b8c7cb;color:#3d4f53}
+    .vh-erm-card-ext{background:#dff3f6;border:1px solid #00839B;border-left:4px solid #00839B;color:#00191d}
+    .vh-erm-score-draft{outline:2px dotted #00191d;outline-offset:1px}
     .vh-erm-owner{display:inline-block;margin-left:5px;background:#00222a;color:#fff;border-radius:3px;padding:0 4px;font-size:.6rem;font-weight:700;letter-spacing:.03em}
     .vh-erm-key{display:inline-block;width:18px;height:11px;border-radius:2px;margin:0 4px -1px 0}
     .vh-erm-key-own{background:#fde2d4;border:1px solid #d94b18;border-left:3px solid #00191d}
-    .vh-erm-key-ext{background:#fff;border:1px dashed #b8c7cb}
+    .vh-erm-key-ext{background:#dff3f6;border:1px solid #00839B;border-left:3px solid #00839B}
     .vh-erm-id{font-weight:700}
     .vh-erm-score{border-radius:4px;padding:0 5px;font-weight:700;font-size:.68rem}
     .vh-erm-iso{color:#8a3a18;font-size:.62rem;margin-top:2px}
@@ -3145,6 +3146,41 @@ def render_value_hierarchy(processes=None, risks=None, controls=None, actions=No
                     st.markdown('<div class="vh-l5-pane-title" style="margin-top:14px">Process map – how the process runs</div>',
                                 unsafe_allow_html=True)
                     st.image(str(map_path), use_container_width=True)
+        _fn_here = next((fn for fn, k in _function_primary_register().items() if k == ACTIVE_REGISTER_KEY), "")
+        _ct_here = escape(CLEVEL_TITLE.get(_fn_here, _fn_here or "this department"))
+        _code_here = escape(process_rows["Process ID"].astype(str).iloc[0].split("-")[0]) if not process_rows.empty else "your"
+        _row = lambda sample, txt: (f'<div style="display:flex;gap:10px;align-items:flex-start;margin:8px 0">'
+                                    f'<div style="flex:0 0 110px">{sample}</div>'
+                                    f'<div style="font-size:.8rem;color:#00191d;line-height:1.4">{txt}</div></div>')
+        _card = lambda style, inner: (f'<div style="font-size:.66rem;line-height:1.2;border-radius:5px;padding:3px 5px;{style}">{inner}</div>')
+        st.markdown(
+            '<div style="border:1px solid #f1b89c;border-radius:8px;padding:12px 14px;margin-top:18px;background:#fff">'
+            '<div style="font-weight:700;font-size:.92rem;color:#00191d;margin-bottom:2px">How to read IV-B (right)</div>'
+            '<div style="font-size:.78rem;color:#4a5a5e;margin-bottom:6px">Risks are Trident’s. Each risk is evaluated by the owner of its primary '
+            f'Level III driver; your processes mitigate it. The panel shows the risks {_ct_here} evaluates and the risks {_code_here} processes help with.</div>'
+            + _row(_card("background:#fde2d4;border:1px solid #d94b18;border-left:4px solid #00191d", "<b>TRI-R0xx</b><br>Risk title"),
+                   f"<b>Dark card</b> – a risk {_ct_here} evaluates (scores, treatment, status). Open it in the <b>Risk Register</b> tab.")
+            + _row(_card("background:#dff3f6;border:1px solid #00839B;border-left:4px solid #00839B",
+                         '<b>TRI-R0xx</b> <span style="background:#00222a;color:#fff;border-radius:3px;padding:0 3px;font-size:.58rem">CCO</span><br>Risk title'),
+                   f"<b>Teal card + badge</b> – another executive (badge) evaluates it; {_code_here} processes help mitigate it. "
+                   "Check that the process link is right and that your process really does that job.")
+            + _row('<span style="background:#E8894A;color:#00191d;border-radius:3px;padding:1px 6px;font-weight:700;font-size:.72rem">12</span>',
+                   "<b>Number</b> – residual score (likelihood × impact, 1–25), coloured by zone. No number = not scored yet. "
+                   f"12+ or outside appetite is material.")
+            + _row('<span style="font-size:.7rem;color:#8a3a18">ISO: LEG-P03, SBD-P05</span>',
+                   "<b>ISO line</b> – the processes that mitigate the risk, across all departments.")
+            + _row('<div style="background:#ffd9c7;border:1px solid #f1b89c;border-radius:4px;font-size:.66rem;padding:2px 4px;text-align:center">3.3.2 Long-term contract coverage · 2</div>',
+                   "<b>Orange driver</b> – a Level III driver with risks shown here (the number is how many). Grey drivers have none.")
+            + _row('<div style="background:#2b3a3d;color:#fff;border-radius:4px;font-size:.62rem;padding:3px 4px;text-align:center">PIL-03<br>13 of 27 covered</div>',
+                   f"<b>Pillar header</b> – how many of the pillar’s risks (all registers) {_code_here} processes cover. "
+                   "A low share can be fine – it shows where your processes add protection.")
+            + _row('<span style="background:#E8894A;color:#00191d;border-radius:3px;padding:1px 6px;font-weight:700;font-size:.72rem;outline:2px dotted #00191d;outline-offset:1px">8*</span>',
+                   "<b>Dotted number with *</b> – a <b>first draft</b> score (status Draft), proposed to illustrate the model. "
+                   "The evaluator confirms or changes it in the Risk Register.")
+            + '<div style="font-size:.76rem;color:#4a5a5e;margin-top:8px">Colour zones: Low 1–4 · Moderate 5–9 · High 10–14 · Very high 15–19 · Extreme 20–25. '
+            'Hover a card to see the full ISO process names.</div></div>',
+            unsafe_allow_html=True,
+        )
 
     with erm_col:
         st.markdown(
@@ -3216,7 +3252,9 @@ def render_value_hierarchy(processes=None, risks=None, controls=None, actions=No
             cls = "vh-erm-card vh-erm-card-own" if own_card else "vh-erm-card vh-erm-card-ext"
             return (f'<div class="{cls}" title="ISO process coverage: {escape(tip)}">'
                     f'<div class="vh-erm-card-top"><span class="vh-erm-id">{escape(rid)}{owner_badge}</span>'
-                    + (f'<span class="vh-erm-score" style="background:{bg};color:{ink}">{escape(sc)}</span>' if sc else '') + '</div>'
+                    + ((f'<span class="vh-erm-score vh-erm-score-draft" title="First draft – not yet confirmed by the evaluator" style="background:{bg};color:{ink}">{escape(sc)}*</span>'
+                        if str(risk_row.get("Status", "")).strip() == "Draft" else
+                        f'<span class="vh-erm-score" style="background:{bg};color:{ink}">{escape(sc)}</span>') if sc else '') + '</div>'
                     f'<div class="vh-erm-title">{escape(title)}</div>'
                     f'<div class="vh-erm-iso">ISO: {escape(iso)}</div></div>')
 
@@ -3265,7 +3303,7 @@ def render_value_hierarchy(processes=None, risks=None, controls=None, actions=No
                  f'Risks by pillar and Level III driver · {n_ent} risks in all registers · '
                  f'{n_ent_cov} covered by {own_lbl} ({pct_ent} %)</div>',
                  f'<div class="vh-erm-legend" style="margin:0 0 6px 0"><span class="vh-erm-key vh-erm-key-own"></span><b>Dark card</b> = the {len(_own_ids)} risks {escape(_ct)} evaluates &nbsp;·&nbsp; '
-                 f'<span class="vh-erm-key vh-erm-key-ext"></span><b>Light card</b> + badge = {len(_cov)} risks other executives evaluate that {escape(own_lbl)} help mitigate</div>',
+                 f'<span class="vh-erm-key vh-erm-key-ext"></span><b>Teal card</b> + badge = {len(_cov)} risks other executives evaluate that {escape(own_lbl)} help mitigate</div>',
                  '<div class="vh-erm5-grid">']
         for pillar_number, pillar_name in pillar_lookup.items():
             pillar_code, pillar_description = pillar_name.split(" · ", 1)
@@ -5401,6 +5439,7 @@ def _hub_legend_html():
             '<b>Driver tile</b>: colour of the highest residual score among its risks.<br>'
             '<b>Risk card</b>: the stripe on the left shows that risk\'s own residual score.<br>'
             '<b>Black frame</b>: the driver you have opened.<br>'
+            '<b>(first draft)</b>: score proposed to illustrate the model; the evaluator confirms or changes it.<br>'
             f'<b>Material</b>: residual ≥ {MATERIAL_RESIDUAL_THRESHOLD} or outside appetite → escalated to Enterprise.</div></div>')
 
 
@@ -5411,6 +5450,11 @@ def _risk_owner_text(r):
 
 
 def _risk_score_text(r):
+    draft = " (first draft)" if str(r.get("Status", "")).strip() == "Draft" else ""
+    try:
+        return draft and (f"residual {int(float(r['Residual likelihood']))}×{int(float(r['Residual impact']))}={int(float(r['Residual likelihood'])) * int(float(r['Residual impact']))}" + draft)
+    except (TypeError, ValueError, KeyError):
+        pass
     try:
         return f"residual {int(float(r['Residual likelihood']))}×{int(float(r['Residual impact']))}={int(float(r['Residual likelihood'])) * int(float(r['Residual impact']))}"
     except (TypeError, ValueError, KeyError):

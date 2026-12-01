@@ -2969,7 +2969,7 @@ def render_value_hierarchy(processes=None, risks=None, controls=None, actions=No
                             role_text = {
                                 "acc": f"**{function_name} is accountable** for this driver.",
                                 "con": f"**{function_name} contributes** to this driver.",
-                                "tag": f"Not in {function_name}'s scope, but risks in this register are tagged to it. Either move those risks to the accountable function's register or add {function_name} as contributor.",
+                                "tag": f"Not in {function_name}'s scope, but risks that {function_name} evaluates are linked to it. Check whether {function_name} should be a contributor, or whether the risk's driver links are right.",
                                 "non": f"Not in {function_name}'s scope.",
                             }[state]
                             st.markdown(role_text)
@@ -3019,6 +3019,25 @@ def render_value_hierarchy(processes=None, risks=None, controls=None, actions=No
                         else:
                             st.caption("No risks linked to this Level III driver yet.")
 
+    if function_name:
+        with driver_cols[0]:
+            _ct = CLEVEL_TITLE.get(function_name, function_name)
+            _k = lambda style, txt: (f'<div style="display:flex;gap:9px;align-items:flex-start;margin:7px 0">'
+                                     f'<i style="flex:0 0 30px;height:18px;border-radius:4px;{style}"></i>'
+                                     f'<span style="font-size:.78rem;color:#00191d;line-height:1.35">{txt}</span></div>')
+            st.markdown(
+                '<div style="border:1px solid #c9d6d9;border-radius:8px;padding:10px 12px;margin-top:14px;background:#fff">'
+                '<div style="font-weight:700;font-size:.86rem;color:#00191d;margin-bottom:4px">Colour key · your Level III drivers</div>'
+                + _k("background:#00839B;border:2px solid #006677", f"<b>Accountable</b> – {escape(_ct)} owns the driver and evaluates its risks")
+                + _k("background:#d6f0f4;border:2px solid #00839B", f"<b>Contributing</b> – {escape(_ct)}'s processes help deliver the driver")
+                + _k("background:#fff;border:2px dashed #d94b18", f"<b>Linked by risks</b> – not {escape(_ct)}'s driver, but risks {escape(_ct)} evaluates affect it")
+                + _k("background:#fff;border:1px solid #a4c4e9;opacity:.45", "<b>Other drivers</b> – owned by other executives")
+                + '<div style="font-size:.76rem;color:#4a5a5e;margin-top:8px;line-height:1.4">'
+                '<b>Badge</b> (e.g. CFO) = the executive accountable for the driver. '
+                f'<span style="background:#caff74;color:#00222a;font-weight:700;padding:0 4px;border-radius:3px">{escape(_ct)}</span> on a dark tile = your own. '
+                'Click a driver to see its processes and risks.</div></div>',
+                unsafe_allow_html=True,
+            )
     st.markdown('<div class="vh-level">Level IV · Applied across every pillar and value driver</div>', unsafe_allow_html=True)
     iso_col, erm_col = st.columns(2)
     with iso_col:

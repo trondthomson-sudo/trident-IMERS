@@ -689,7 +689,10 @@ def ensure_register_files(register_key):
 def load(key):
     if key == "risks":
         return risks_slice_for_register(ACTIVE_REGISTER_KEY)
-    return safe_read_csv(FILES[key], columns=schema_columns_for(key))
+    df = safe_read_csv(FILES[key], columns=schema_columns_for(key))
+    if key == "processes" and "Management systems" not in df.columns:
+        df["Management systems"] = ""
+    return df
 
 
 def save(key, df):
@@ -704,7 +707,15 @@ def save(key, df):
 # risks allocated to them by the owner of each risk's primary Level III driver)
 # ---------------------------------------------------------------------------
 RISK_REGISTER_HUB = "Risk Register"
-RISK_EXTRA_COLUMNS = ["Primary driver", "Evaluator function", "Defined by"]
+RISK_EXTRA_COLUMNS = ["Primary driver", "Evaluator function", "Defined by", "Management systems", "Consequence category"]
+MANAGEMENT_SYSTEMS = ["ISO 9001", "ISO 14001", "ISO 45001", "ISM"]
+MANAGEMENT_SYSTEM_NOTES = {
+    "ISO 9001": "Quality – risks and opportunities to service conformity and customer satisfaction (6.1)",
+    "ISO 14001": "Environment – environmental aspects and compliance obligations (6.1.2–6.1.3)",
+    "ISO 45001": "Occupational health and safety – hazards and OH&S risks (6.1.2)",
+    "ISM": "Safety Management System on board under the ISM Code, incl. vessel cyber risk",
+}
+CONSEQUENCE_CATEGORIES = ["Financial", "Customer / delivery", "Environment", "HSE / fish welfare", "Compliance / reputation"]
 MASTER_FUNCTION = "Strategy & Business Development"
 
 
@@ -3066,6 +3077,9 @@ def render_value_hierarchy(processes=None, risks=None, controls=None, actions=No
             pct = round(100 * n_link / n_total)
             dept_code = process_id.split("-")[0] if "-" in process_id else ""
             process_label = f"{dept_code} {section} · {process_name}  —  {n_link}/{n_total} drivers ({pct} %)"
+            _ms = split_refs(process.get("Management systems", ""))
+            if _ms:
+                process_label += "  ·  " + " / ".join(_ms)
             with st.expander(process_label, expanded=False):
                 breadth = ("Broad – supports most of the value tree; check whether it is a general management process or should be split"
                            if pct >= 60 else "Focused – supports a defined part of the value tree" if pct >= 15
@@ -4936,6 +4950,36 @@ RISK_SCALE_DEFAULTS = {
     "uplift_note": "TC uplift (run-rate EBITDA) to 2035 — starting point, to be updated after OA 2027.",
     "likelihood_upper_pct": [10, 30, 50, 80],
     "impact_upper_mnok": [10, 25, 50, 150],
+    "impact_categories": {
+        "Customer / delivery": [
+            "Minor deviation, no effect on the customer",
+            "Single delivery deviation, handled without complaint",
+            "Customer complaint or missed operation, recovered",
+            "Repeated failures, off-hire claim, contract at risk",
+            "Loss of a key customer or contract termination",
+        ],
+        "Environment": [
+            "Negligible, contained on board",
+            "Minor local release, no lasting effect",
+            "Reportable release or permit deviation",
+            "Significant release, action by the authorities",
+            "Major or lasting harm, loss of permit, prosecution",
+        ],
+        "HSE / fish welfare": [
+            "First aid or minor welfare deviation",
+            "Medical treatment or limited fish mortality",
+            "Lost-time injury or notable fish-mortality incident",
+            "Serious injury or major mortality event",
+            "Fatality or mass mortality",
+        ],
+        "Compliance / reputation": [
+            "Internal finding only",
+            "Minor non-conformity, no external attention",
+            "Regulatory or audit finding, local media",
+            "Sanction or fine, national media, certificate at risk",
+            "Loss of licence or certificate, criminal liability, international media",
+        ],
+    },
 }
 DEFAULT_LADDER_REALIZATION = [90, 80, 70, 60, 50, 40, 30, 20, 10, 0]
 DEFAULT_UPSIDE_REALIZATION = [110, 120, 130]
@@ -4988,6 +5032,15 @@ def impact_from_mnok(mnok, cfg):
         if mnok < upper:
             return i + 1
     return 5
+
+
+def impact_scale_table(cfg):
+    cats = {**RISK_SCALE_DEFAULTS["impact_categories"], **(cfg.get("impact_categories") or {})}
+    data = {"Score": [1, 2, 3, 4, 5], "Likelihood (probability)": likelihood_scale_rows(cfg),
+            "Financial (EBITDA effect)": impact_scale_rows(cfg)}
+    for c in CONSEQUENCE_CATEGORIES[1:]:
+        data[c] = cats.get(c, [""] * 5)
+    return pd.DataFrame(data)
 
 
 def likelihood_scale_rows(cfg):
@@ -5065,12 +5118,9 @@ def render_risk_scale_settings():
             f"everyone else scores against them. Likelihood = probability within the horizon (to {cfg['horizon_year']}). "
             f"Impact = annual run-rate EBITDA effect in {cfg['horizon_year']} (mNOK)."
         )
-        sc = pd.DataFrame({
-            "Score": [1, 2, 3, 4, 5],
-            "Likelihood (probability)": likelihood_scale_rows(cfg),
-            "Impact (EBITDA effect)": impact_scale_rows(cfg),
-        })
-        st.dataframe(sc, hide_index=True, use_container_width=True)
+        st.dataframe(impact_scale_table(cfg), hide_index=True, use_container_width=True)
+        st.caption("Score the impact in every category that applies; the highest category sets the impact score, "
+                   "and is recorded as the risk's consequence category.")
         input_zone_banner("Scale master inputs")
         with st.container(key="vh_input_risk_scale_master"):
             c1, c2 = st.columns(2)
@@ -5260,6 +5310,17 @@ def render_hub_risk_form(row):
         vals = {}
         for i, (basis, part) in enumerate([(b, p) for b in ("Inherent", "Residual", "Target") for p in ("likelihood", "impact")]):
             vals[f"{basis} {part}"] = cols[i].selectbox(f"{basis} {part}", opts, index=_ix(row.get(f"{basis} {part}")), key=k(f"{basis}_{part}"))
+        with st.expander("Impact scale by consequence category", expanded=False):
+            st.dataframe(impact_scale_table(load_risk_scale()), hide_index=True, use_container_width=True)
+        m1, m2 = st.columns(2)
+        cc = str(row.get("Consequence category", "") or "")
+        vals["Consequence category"] = m1.selectbox(
+            "Consequence category (the one that sets the impact score)", CONSEQUENCE_CATEGORIES,
+            index=CONSEQUENCE_CATEGORIES.index(cc) if cc in CONSEQUENCE_CATEGORIES else 0, key=k("cc"))
+        ms_cur = [x for x in split_refs(row.get("Management systems", "")) if x in MANAGEMENT_SYSTEMS]
+        ms_sel = m2.multiselect("Management systems this risk belongs to", MANAGEMENT_SYSTEMS, default=ms_cur, key=k("ms"),
+                                help="; ".join(f"{a}: {b}" for a, b in MANAGEMENT_SYSTEM_NOTES.items()))
+        vals["Management systems"] = "; ".join(ms_sel)
         d1, d2, d3, d4 = st.columns(4)
         vals["Treatment decision"] = d1.selectbox("Treatment decision", TREATMENT_DECISIONS,
                                                   index=TREATMENT_DECISIONS.index(row.get("Treatment decision")) if row.get("Treatment decision") in TREATMENT_DECISIONS else 0, key=k("treat"))
@@ -5315,6 +5376,7 @@ def _risk_detail(r):
     c1, c2 = st.columns(2)
     c1.markdown(f"**Risk event:** {r.get('Risk event', '')}\n\n**Cause:** {str(r.get('Cause', ''))[:600]}\n\n**Consequence:** {r.get('Consequences', '')}")
     c2.markdown(f"**Risk owner (evaluates):** {_risk_owner_text(r)}\n\n**Defined by:** {r.get('Defined by', '') or '—'}"
+                f"\n\n**Management systems:** {r.get('Management systems', '') or '—'} · **Consequence category:** {r.get('Consequence category', '') or '—'}"
                 f"\n\n**Mitigating processes:** {r.get('Processes', '') or '—'}\n\n**Level III drivers:** {r.get('Level 3 drivers', '')}"
                 f" (primary {r.get('Primary driver', '') or '—'})")
     if sel and not prim:
@@ -5367,6 +5429,10 @@ def render_risk_register_hub():
     st.subheader("Trident risk register")
     st.caption("One register for all Trident risks. Each risk is evaluated by the executive who owns its primary Level III driver; "
                "the departments' processes mitigate it. Click a value driver to see its risks right below it; click a risk to evaluate it.")
+    ms_filter = st.multiselect("Show only risks in management system", MANAGEMENT_SYSTEMS, key="rr_ms_filter",
+                               help="Filter the map for an audit, e.g. ISO 9001. Empty = all risks.")
+    if ms_filter and not sc.empty:
+        sc = sc[sc["Management systems"].map(lambda v: any(x in split_refs(v) for x in ms_filter))]
     evaluated = int(sc.apply(_is_evaluated, axis=1).sum()) if not sc.empty else 0
     res = pd.to_numeric(sc.get("Residual score", pd.Series(dtype=float)), errors="coerce").fillna(0)
     material = int(((res >= MATERIAL_RESIDUAL_THRESHOLD) | (sc.get("Appetite status", pd.Series(dtype=str)) == "Outside appetite")).sum()) if not sc.empty else 0

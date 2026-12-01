@@ -3247,6 +3247,7 @@ def render_value_hierarchy(processes=None, risks=None, controls=None, actions=No
             tip = "; ".join(process_label_by_id.get(pid, pid) for pid in procs) if procs else "Not yet linked to an ISO process"
             iso = ", ".join(procs) if procs else "no ISO process yet"
             own_card = bool(risk_row.get("_own", True))
+            _card_counts["own" if own_card else "ext"] += 1
             ev_fn = effective_evaluator(risk_row.get("Evaluator function", ""))
             owner_badge = "" if own_card else f'<span class="vh-erm-owner" title="Evaluated by {escape(FUNCTION_HEAD.get(ev_fn, ""))}">{escape(CLEVEL_TITLE.get(ev_fn, ev_fn))}</span>'
             cls = "vh-erm-card vh-erm-card-own" if own_card else "vh-erm-card vh-erm-card-ext"
@@ -3257,6 +3258,8 @@ def render_value_hierarchy(processes=None, risks=None, controls=None, actions=No
                         f'<span class="vh-erm-score" style="background:{bg};color:{ink}">{escape(sc)}</span>') if sc else '') + '</div>'
                     f'<div class="vh-erm-title">{escape(title)}</div>'
                     f'<div class="vh-erm-iso">ISO: {escape(iso)}</div></div>')
+
+        _card_counts = {"own": 0, "ext": 0}
 
         def sort_by_score(df):
             # Cards are listed in Risk ID order (TRI-R numbers follow the value tree).
@@ -3302,8 +3305,9 @@ def render_value_hierarchy(processes=None, risks=None, controls=None, actions=No
         parts = ['<div class="vh-l5-erm-pane"><div class="vh-l5-pane-title">'
                  f'Risks by pillar and Level III driver · {n_ent} risks in all registers · '
                  f'{n_ent_cov} covered by {own_lbl} ({pct_ent} %)</div>',
-                 f'<div class="vh-erm-legend" style="margin:0 0 6px 0"><span class="vh-erm-key vh-erm-key-own"></span><b>Dark card</b> = the {len(_own_ids)} risks {escape(_ct)} evaluates &nbsp;·&nbsp; '
-                 f'<span class="vh-erm-key vh-erm-key-ext"></span><b>Teal card</b> + badge = {len(_cov)} risks other executives evaluate that {escape(own_lbl)} help mitigate</div>',
+                 f'<div class="vh-erm-legend" style="margin:0 0 6px 0;line-height:1.6"><span class="vh-erm-key vh-erm-key-own"></span><b>Dark cards</b> = <b>{len(_own_ids)} risks</b> {escape(_ct)} evaluates, shown __OWN_INST__ &nbsp;·&nbsp; '
+                 f'<span class="vh-erm-key vh-erm-key-ext"></span><b>Teal cards</b> + badge = <b>{len(_cov)} risks</b> other executives evaluate that {escape(own_lbl)} help mitigate, shown __EXT_INST__<br>'
+                 '<span style="color:#4a5a5e">A risk appears once under <b>every Level III driver it affects</b> – so the same risk can be shown several times. Same ID = same risk.</span></div>',
                  '<div class="vh-erm5-grid">']
         for pillar_number, pillar_name in pillar_lookup.items():
             pillar_code, pillar_description = pillar_name.split(" · ", 1)
@@ -3337,6 +3341,8 @@ def render_value_hierarchy(processes=None, risks=None, controls=None, actions=No
                         parts.append(risk_card(rr))
             parts.append("</div>")
         parts.append("</div>")
+        _inst = lambda n: f"{n} time{'s' if n != 1 else ''} in the map"
+        parts = [x.replace("__OWN_INST__", _inst(_card_counts["own"])).replace("__EXT_INST__", _inst(_card_counts["ext"])) for x in parts]
         parts.append('<div class="vh-erm-legend">Number = residual score (likelihood × impact), coloured by heatmap zone. '
                      'Hover a risk to see its ISO process coverage. Grey drivers have no risks yet. Header: risks in the pillar across all department registers that this department’s processes cover.</div></div>')
         st.markdown("".join(parts), unsafe_allow_html=True)

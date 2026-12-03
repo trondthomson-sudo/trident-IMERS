@@ -131,6 +131,8 @@ ABBREVIATIONS = [
     ("M&A", "Mergers and acquisitions"), ("SLB", "Sale-leaseback"),
     ("SFaaS", "Salmon Farming as a Service"),
     ("ISO", "International Organization for Standardization"),
+    ("ISO 31000", "Risk management – Guidelines (2018). The method IMERS is built on: principles, framework and process. Guidance, not certifiable"),
+    ("ISM", "International Safety Management Code – the safety management system on board, incl. cyber risk (IMO MSC.428(98))"),
     ("IMS", "Integrated Management System"), ("ERM", "Enterprise Risk Management"),
     ("IMERS", "Integrated Management & Enterprise Risk System"),
     ("KPI / KRI", "Key performance indicator / key risk indicator"),
@@ -708,12 +710,13 @@ def save(key, df):
 # ---------------------------------------------------------------------------
 RISK_REGISTER_HUB = "Risk Register"
 RISK_EXTRA_COLUMNS = ["Primary driver", "Evaluator function", "Defined by", "Management systems", "Consequence category"]
-MANAGEMENT_SYSTEMS = ["ISO 9001", "ISO 14001", "ISO 45001", "ISM"]
+MANAGEMENT_SYSTEMS = ["ISO 9001", "ISO 14001", "ISO 45001", "ISM", "Cyber"]
 MANAGEMENT_SYSTEM_NOTES = {
     "ISO 9001": "Quality – risks and opportunities to service conformity and customer satisfaction (6.1)",
     "ISO 14001": "Environment – environmental aspects and compliance obligations (6.1.2–6.1.3)",
     "ISO 45001": "Occupational health and safety – hazards and OH&S risks (6.1.2)",
-    "ISM": "Safety Management System on board under the ISM Code, incl. vessel cyber risk",
+    "ISM": "Safety Management System on board under the ISM Code",
+    "Cyber": "Cyber / information security perspective under the ISM umbrella (IMO MSC.428(98); IACS UR E26/E27 for newbuilds). Not an ISO 27001 ISMS, but can be mapped to ISO 27001 Annex A later",
 }
 CONSEQUENCE_CATEGORIES = ["Financial", "Customer / delivery", "Environment", "HSE / fish welfare", "Compliance / reputation"]
 MASTER_FUNCTION = "Strategy & Business Development"
@@ -2290,7 +2293,8 @@ def render_imers_equation():
             ("Risk register · Level IV-B", "Each department's risks, tagged to the value driver they threaten."),
             ("Enterprise Risk Register", "The material risks from all registers, in one view for the CEO and board."),
             ("Appetite · residual risk", "Risk we accept · risk left after controls (likelihood × impact, 1–25)."),
-            ("KRI", "Key risk indicator: an early warning that a risk is growing.")]),
+            ("KRI", "Key risk indicator: an early warning that a risk is growing."),
+            ("Built on ISO 31000", "The international guideline for risk management: principles, framework and process. See the ISO 31000 tab.")]),
         ("Value tree", "WHY WE DO IT", "A map of how Trident creates value: our goal broken down step by step to each department's work.", [
             ("Shareholder value · Level 0", "Our overall goal: equity value ≈ EBITDA × multiple − net debt."),
             ("Levers · pillars · Levels 1–2", "3 levers (EBITDA, multiple, cash) and 5 pillars where value is made."),
@@ -2314,6 +2318,7 @@ def render_imers_equation():
               '<div style="font-size:1.15rem;font-weight:600;margin-bottom:18px">Integrated Management &amp; Enterprise Risk System</div>'
               '<p>IMS, ERM and our value tree in one model.</p>'
               '<p>Every process and every risk traces to a value driver – and every driver to shareholder value.</p>'
+              '<p>The risk method follows ISO 31000:2018 (risk management – guidelines).</p>'
               '<p><b>One owner. One process. One risk view.</b></p></div>')
     html = ('<div style="display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr 40px 1fr;gap:0;align-items:stretch">'
             + col(*cols[0]) + op("+") + col(*cols[1]) + op("+") + col(*cols[2]) + op("=") + result + "</div>")
@@ -2393,9 +2398,75 @@ def render_iso_unisea_slides():
             st.markdown("---")
 
 
+ISO31000_ROWS = [
+    # (part, clause, requirement, how IMERS meets it, status)
+    ("Principles", "4 a", "Integrated", "Every risk is tagged to a Level III value driver and to the ISO processes (IV-A) that control it – risk is part of how we run the business, not a side list.", "In place"),
+    ("Principles", "4 b", "Structured and comprehensive", "One Trident risk register (TRI-R###), one 5×5 scale with banded likelihood and impact in mNOK, the same fields for every risk.", "In place"),
+    ("Principles", "4 c", "Customized", "Built on Trident's own value tree (Level 0–III), objectives and the NOK 800m uplift base to 2035.", "In place"),
+    ("Principles", "4 d", "Inclusive", "All executives own drivers and evaluate their risks; 'Defined by' and 'Evaluator' are shown on every risk; reviewed at the management meeting.", "In place"),
+    ("Principles", "4 e", "Dynamic", "Quarterly cycle with trend per risk; new risks added as they appear (e.g. crew and cyber in Dec 2026). KRIs per material risk not yet set.", "Partly"),
+    ("Principles", "4 f", "Best available information", "Evidence / rationale on every risk; outcome ladder for value risks; data from OCS, UniSea and finance. Scores are first drafts until evaluated.", "Partly"),
+    ("Principles", "4 g", "Human and cultural factors", "People & crew risks (TRI-R054–R057); leaders trained in the method at the management meeting.", "Partly"),
+    ("Principles", "4 h", "Continual improvement", "April 2027 calibration; findings from audits in UniSea fed back into processes and risks.", "Partly"),
+    ("Framework", "5.2", "Leadership and commitment", "CEO and management own the drivers and risks; Board approves risk appetite and receives the Enterprise Risk Register. Risk policy and appetite statement to be approved by the Board.", "Partly"),
+    ("Framework", "5.3", "Integration", "IV-A (processes) and IV-B (risks) sit under the same value driver; a control in an ISO process is also the risk mitigation.", "In place"),
+    ("Framework", "5.4", "Design – context, roles, resources, communication", "Roles: driver owner, risk owner, evaluator, master of the scale (CS&BDO). Common procedure SBD-P09. Scoring scale and ladder in the Risk Register.", "In place"),
+    ("Framework", "5.5", "Implementation", "Roll-out department by department to April 2027; output exported to an IMERS module in UniSea.", "In progress"),
+    ("Framework", "5.6", "Evaluation", "Yearly review of whether the risk framework works, as part of internal audit in UniSea and management review.", "Gap – to set up"),
+    ("Framework", "5.7", "Improvement", "Changes to scale, drivers and procedure decided once a year (candidate drivers, calibration).", "Partly"),
+    ("Process", "6.2", "Communication and consultation", "Management meeting, Risk Register dialogs, evaluation by each driver owner.", "In place"),
+    ("Process", "6.3", "Scope, context and criteria", "Time horizon to 2035, uplift base NOK 800m, likelihood and impact bands, five consequence categories, appetite and materiality (residual ≥ 12 or outside appetite).", "In place"),
+    ("Process", "6.4", "Risk assessment – identify, analyse, evaluate", "Cause → event → consequence on every risk; inherent, residual and target scores; material risks escalated to the Enterprise register.", "In place"),
+    ("Process", "6.5", "Risk treatment", "Treatment decision (treat, tolerate, transfer, terminate), current mitigation and actions with owner and deadline.", "In place"),
+    ("Process", "6.6", "Monitoring and review", "Quarterly review and trend per risk. KRIs to be added for material risks.", "Partly"),
+    ("Process", "6.7", "Recording and reporting", "One register, Enterprise Risk Register, exports to Excel/PDF and UniSea.", "In place"),
+]
+ISO31000_GAPS = [
+    "Board-approved risk management policy and risk appetite statement (5.2).",
+    "KRIs with thresholds for every material risk (4 e, 6.6).",
+    "Yearly evaluation of the risk framework in internal audit / management review (5.6).",
+    "All draft scores evaluated by the owners by April 2027 (4 f).",
+]
+
+
+def render_iso31000():
+    from html import escape as _e
+    st.markdown("**IMERS is built on ISO 31000:2018 – Risk management – Guidelines**")
+    st.write("ISO 31000 is a guideline, not a certifiable standard: a company cannot be certified to it, but it can show that its "
+             "risk management is aligned with it. The table shows how IMERS covers the three parts of the standard – principles, "
+             "framework and process – and what is left to close. The same risk method also meets the risk requirements in "
+             "ISO 9001, 14001 and 45001 (clause 6.1) and the ISM Code.")
+    df = pd.DataFrame(ISO31000_ROWS, columns=["Part", "Clause", "ISO 31000", "How IMERS meets it", "Status"])
+    n = len(df); n_ok = int((df["Status"] == "In place").sum())
+    c = st.columns(4)
+    c[0].metric("Elements", n)
+    c[1].metric("In place", n_ok)
+    c[2].metric("Partly / in progress", int(df["Status"].isin(["Partly", "In progress"]).sum()))
+    c[3].metric("Gaps", int(df["Status"].str.startswith("Gap").sum()))
+    colors = {"In place": "#caff74", "Partly": "#ffe28a", "In progress": "#bcd9ff"}
+    for part in ["Principles", "Framework", "Process"]:
+        st.markdown(f"##### {part}")
+        rows = ""
+        for _, r in df[df["Part"] == part].iterrows():
+            bg = colors.get(r["Status"], "#f7c6c6")
+            rows += (f'<tr><td style="padding:6px 8px;white-space:nowrap;color:#00222a"><b>{_e(r["Clause"])}</b></td>'
+                     f'<td style="padding:6px 8px;color:#00222a;font-weight:600">{_e(r["ISO 31000"])}</td>'
+                     f'<td style="padding:6px 8px;color:#00222a;font-size:.88rem">{_e(r["How IMERS meets it"])}</td>'
+                     f'<td style="padding:6px 8px;white-space:nowrap"><span style="background:{bg};color:#00222a;border-radius:10px;'
+                     f'padding:2px 10px;font-size:.8rem;font-weight:700">{_e(r["Status"])}</span></td></tr>')
+        st.markdown('<table style="width:100%;border-collapse:collapse;background:#fff;border-radius:8px">'
+                    '<colgroup><col style="width:60px"><col style="width:22%"><col><col style="width:130px"></colgroup>'
+                    f'{rows}</table>', unsafe_allow_html=True)
+    st.markdown("##### To close before April 2027")
+    st.markdown("\n".join(f"- {g}" for g in ISO31000_GAPS))
+    st.caption("When the gaps are closed, IMERS can be described as 'aligned with ISO 31000:2018'. The mapping is a self-assessment by the CS&BDO.")
+
+
 def render_about_imers():
     st.subheader("IMS + ERM + our value tree = IMERS")
-    t_eq, t_map, t_iso, t_abbr, t_deck = st.tabs(["What IMERS is", "IV-B · Risk process map", "Risk, ISO & UniSea", "Abbreviations", "Presentation"])
+    t_eq, t_31k, t_map, t_iso, t_abbr, t_deck = st.tabs(["What IMERS is", "ISO 31000", "IV-B · Risk process map", "Risk, ISO & UniSea", "Abbreviations", "Presentation"])
+    with t_31k:
+        render_iso31000()
     with t_iso:
         render_iso_unisea_slides()
     with t_map:

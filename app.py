@@ -6233,7 +6233,7 @@ elif page == "00 Context" or str(page).startswith("00 Value"):
         "Context for Strategy & BD. Risks should link to Level III drivers and pillars. "
         "Score risks in **01 Risks & Opportunities**, then open **02 Heatmap**."
     )
-    lib_prefix = {"strategy": "SBD", "legal_compliance": "LEG", "ceo": "CEO", "finance": "FIN", "commercial": "COM", "crewing": "HR", "administration": "ADM"}.get(ACTIVE_REGISTER_KEY)
+    lib_prefix = {"strategy": "SBD", "legal_compliance": "LEG", "ceo": "CEO", "finance": "FIN", "commercial": "COM", "crewing": "HR", "administration": "ADM", "vessel_operations": "OPS", "technical_hseq": "HSQ"}.get(ACTIVE_REGISTER_KEY)
     if lib_prefix:
         exp_dir = DATA_DIR / "exports"
         pdf_lib = exp_dir / f"Trident_{lib_prefix}_ISO_Process_Maps.pdf"

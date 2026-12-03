@@ -2351,9 +2351,53 @@ def render_erm_process_map():
     st.caption("Highlighted cells are where IV-B meets IV-A: residual scores rest on process controls, and completed actions become process steps.")
 
 
+ISO_SLIDES = [
+    ("One risk – measured against the objective it threatens",
+     "Risk is the effect of uncertainty on objectives (ISO 31000). One risk in the register is scored once – the likelihood is the same "
+     "for every objective, the impact is assessed per objective (shareholder value, ISO 9001, 14001, 45001) and the highest impact sets the score. "
+     "Example: TRI-R037, owned by the CLO and mitigated by LEG 4.1 and 4.2."),
+    ("Built in Python – lives in UniSea",
+     "IMERS is the workshop: value tree, processes, risk library and evaluation are built here until April 2027. "
+     "When IMERS is complete, processes, the risk register and actions are exported to a dedicated IMERS module in UniSea – "
+     "next to IMS, Risk and HSE – where they are managed and audited. The integration is to be agreed with UniSea."),
+    ("What does the auditor check? Same risk, four views",
+     "The same risk and the same evidence serve four reviewers: the Board and owners (shareholder value) and the quality, "
+     "environmental and OH&S auditors. Before the audit, IMERS output is in UniSea; during the audit, the auditor reviews in UniSea; "
+     "after the audit, findings are followed up in UniSea."),
+]
+
+
+def render_iso_unisea_slides():
+    exp = DATA_DIR / EXPORTS_DIR_NAME
+    st.markdown("**How IMERS risk relates to shareholder value, ISO 9001, 14001, 45001 – and UniSea**")
+    st.caption("Slides from the management meeting in December 2026 (in Norwegian). Scores shown are first drafts.")
+    pptx = exp / "IMERS_risk_ISO_UniSea.pptx"
+    pdf = exp / "IMERS_risk_ISO_UniSea.pdf"
+    c1, c2, _ = st.columns([1, 1, 2])
+    if pptx.exists():
+        c1.download_button("Download slides (PowerPoint)", pptx.read_bytes(), file_name=pptx.name,
+                           mime="application/vnd.openxmlformats-officedocument.presentationml.presentation", key="dl_iso_pptx")
+    if pdf.exists():
+        c2.download_button("Download slides (PDF)", pdf.read_bytes(), file_name=pdf.name, mime="application/pdf", key="dl_iso_pdf")
+    imgs = sorted((exp / "iso_slides").glob("slide-*.jpg"))
+    if not imgs:
+        st.info("Place the slide images in data/exports/iso_slides to show them here.")
+        return
+    for i, img in enumerate(imgs):
+        title, text = ISO_SLIDES[i] if i < len(ISO_SLIDES) else (f"Slide {i + 1}", "")
+        st.markdown(f"#### {i + 1} · {title}")
+        if text:
+            st.caption(text)
+        st.image(str(img), use_container_width=True)
+        if i < len(imgs) - 1:
+            st.markdown("---")
+
+
 def render_about_imers():
     st.subheader("IMS + ERM + our value tree = IMERS")
-    t_eq, t_map, t_abbr, t_deck = st.tabs(["What IMERS is", "IV-B · Risk process map", "Abbreviations", "Presentation"])
+    t_eq, t_map, t_iso, t_abbr, t_deck = st.tabs(["What IMERS is", "IV-B · Risk process map", "Risk, ISO & UniSea", "Abbreviations", "Presentation"])
+    with t_iso:
+        render_iso_unisea_slides()
     with t_map:
         render_erm_process_map()
     with t_eq:

@@ -2462,6 +2462,269 @@ def render_iso31000():
     st.caption("When the gaps are closed, IMERS can be described as 'aligned with ISO 31000:2018'. The mapping is a self-assessment by the CS&BDO.")
 
 
+# ---------------------------------------------------------------------------
+# Top-level views: 1 Shareholder value · 2 ISO 9001 · 3 ISO 14001 · 4 ISO 45001
+# Each ISO view is an objective hierarchy (Level 0–III) built on the same value tree,
+# processes and risk register as the shareholder-value view.
+# ---------------------------------------------------------------------------
+IMERS_VIEWS = ["1 · Shareholder value", "2 · ISO 9001 Quality", "3 · ISO 14001 Environment", "4 · ISO 45001 OH&S"]
+IMERS_VIEW_STANDARD = {IMERS_VIEWS[1]: "ISO 9001", IMERS_VIEWS[2]: "ISO 14001", IMERS_VIEWS[3]: "ISO 45001"}
+ISO_OBJECTIVE_COLUMNS = ["Standard", "Level", "ID", "Parent", "Title", "Clauses", "KPI", "Owner function",
+                         "Value drivers", "Key processes", "Status"]
+ISO_VIEW_STYLE = {
+    "ISO 9001": {"accent": "#bcd9ff", "name": "Quality", "purpose":
+                 "ISO 9001 asks us to consistently deliver what customers and regulators require, and to enhance customer satisfaction (clause 1)."},
+    "ISO 14001": {"accent": "#caff74", "name": "Environment", "purpose":
+                  "ISO 14001 asks us to enhance environmental performance, fulfil compliance obligations and achieve environmental objectives (clause 1)."},
+    "ISO 45001": {"accent": "#ffd8a8", "name": "Occupational health & safety", "purpose":
+                  "ISO 45001 asks us to prevent work-related injury and ill health and provide safe and healthy workplaces (clause 1)."},
+}
+ISO_CLAUSES = {
+    "ISO 9001": [("4", "Context of the organization"), ("5", "Leadership"), ("6.1", "Risks and opportunities"), ("6.2", "Quality objectives"),
+                 ("6.3", "Planning of changes"), ("7.1", "Resources"), ("7.2", "Competence"), ("7.3", "Awareness"), ("7.5", "Documented information"),
+                 ("8.1", "Operational planning and control"), ("8.2", "Requirements for products and services"), ("8.4", "Externally provided processes"),
+                 ("8.5", "Production and service provision"), ("8.6", "Release of services"), ("8.7", "Nonconforming outputs"),
+                 ("9.1", "Monitoring, measurement, analysis"), ("9.1.2", "Customer satisfaction"), ("9.2", "Internal audit"),
+                 ("9.3", "Management review"), ("10.2", "Nonconformity and corrective action"), ("10.3", "Continual improvement")],
+}
+
+
+def iso_objectives_path():
+    return DATA_DIR / "iso_objectives.csv"
+
+
+def load_iso_objectives():
+    df = safe_read_csv(iso_objectives_path(), ISO_OBJECTIVE_COLUMNS)
+    for c in ISO_OBJECTIVE_COLUMNS:
+        if c not in df.columns:
+            df[c] = ""
+    return df[ISO_OBJECTIVE_COLUMNS].fillna("").astype(str)
+
+
+def _all_processes_index():
+    """Process ID -> (name, department, linked drivers, management systems) across all departments."""
+    out = {}
+    for f in sorted(DATA_DIR.glob("*_processes.csv")):
+        try:
+            d = pd.read_csv(f, dtype=str, keep_default_na=False)
+        except Exception:
+            continue
+        if d.empty or "Process ID" not in d.columns:
+            continue
+        name_col = "Process" if "Process" in d.columns else d.columns[1]
+        for _, r in d.iterrows():
+            pid = str(r.get("Process ID", "")).strip()
+            if not pid:
+                continue
+            code = pid.split("-")[0]
+            dept = dict(DEPARTMENT_CODES).get(code, code)
+            out[pid] = {"name": r.get(name_col, ""), "dept": dept, "drivers": r.get("Linked Level 3 drivers", ""),
+                        "ms": r.get("Management systems", ""), "owner": r.get("Process owner", r.get("Owner", ""))}
+    return out
+
+
+def render_iso_view(std):
+    from html import escape as _e
+    style = ISO_VIEW_STYLE[std]
+    acc = style["accent"]
+    allo = load_iso_objectives()
+    obj = allo[allo["Standard"] == std].copy()
+    catalog = level3_driver_catalog()
+    vt_name = {c["reference"]: c["driver"] for c in catalog}
+    procs = _all_processes_index()
+    risks = load_unified_risks().copy()
+    risks = scored(risks) if not risks.empty else risks
+    st.caption(f"{std} | {style['name']} – objective hierarchy built on the shareholder-value tree, the ISO processes (IV-A) and the Trident risk register (IV-B)")
+
+    lvl0 = obj[obj["Level"] == "0"]
+    l1 = obj[obj["Level"] == "I"]
+    l2 = obj[obj["Level"] == "II"]
+    l3 = obj[obj["Level"] == "III"]
+
+    def owner_badge(fn):
+        t = CLEVEL_TITLE.get(fn, fn)
+        return (f'<span style="background:#00222a;color:#caff74;border-radius:9px;padding:1px 7px;font-size:.68rem;'
+                f'font-weight:700;white-space:nowrap">{_e(t)}</span>') if t else ""
+
+    def chip(txt, bg="#eef4f6", fg="#00222a", tip=""):
+        return (f'<span title="{_e(tip)}" style="background:{bg};color:{fg};border-radius:6px;padding:1px 6px;'
+                f'font-size:.68rem;font-weight:600;margin:1px 2px 1px 0;display:inline-block">{_e(txt)}</span>')
+
+    def risks_for(vd_refs):
+        if risks.empty:
+            return risks
+        refs = set(vd_refs)
+        m = risks["Level 3 drivers"].map(lambda v: bool(refs & set(split_refs(v))))
+        return risks[m]
+
+    t_map, t_proc, t_risk, t_cov, t_edit = st.tabs(["Objective hierarchy", "Processes (IV-A)", "Risks (IV-B)",
+                                                     "Coverage: clauses & value tree", "Edit (master)"])
+    with t_map:
+        st.write(style["purpose"] + " The hierarchy breaks that purpose down the same way the value tree breaks down shareholder value: "
+                 "Level 0 goal → Level I levers → Level II pillars → Level III drivers with a KPI and one accountable executive. "
+                 "Each Level III driver points to the shareholder-value drivers (3.x.y) and the processes it relies on, so quality work and "
+                 "value creation are steered as one.")
+        if lvl0.empty:
+            st.info("No objective hierarchy defined yet.")
+        else:
+            r0 = lvl0.iloc[0]
+            st.markdown(
+                f'<div style="background:#00222a;border-radius:12px;padding:16px 20px;margin:6px 0 12px 0">'
+                f'<div style="color:#caff74;font-size:.72rem;letter-spacing:.14em;font-weight:700">LEVEL 0 · {_e(std)} · {_e(r0["ID"])}</div>'
+                f'<div style="color:#fff;font-size:1.45rem;font-weight:700;line-height:1.25">{_e(r0["Title"])}</div>'
+                f'<div style="color:#f2ede6;font-size:.82rem;margin-top:6px">Clauses {_e(r0["Clauses"])}'
+                + (f' · KPI: {_e(r0["KPI"])}' if r0["KPI"] else "") + "</div></div>", unsafe_allow_html=True)
+            n3 = len(l3)
+            c = st.columns(4)
+            c[0].metric("Level I levers", len(l1))
+            c[1].metric("Level II pillars", len(l2))
+            c[2].metric("Level III drivers", n3)
+            vd_all = sorted({v for x in l3["Value drivers"] for v in split_refs(x)}, key=lambda s: [int(p) for p in s.split(".")])
+            c[3].metric("Shareholder-value drivers used", f"{len(vd_all)} of {len(catalog)}")
+            cols = st.columns(max(len(l1), 1))
+            for col, (_, a1) in zip(cols, l1.iterrows()):
+                html = (f'<div style="background:{acc};border-radius:10px;padding:10px 12px;margin-bottom:8px">'
+                        f'<div style="font-size:.7rem;letter-spacing:.12em;font-weight:700;color:#00222a">LEVEL I · {_e(a1["ID"])}</div>'
+                        f'<div style="font-size:1.1rem;font-weight:700;color:#00222a">{_e(a1["Title"])}</div>'
+                        f'<div style="font-size:.74rem;color:#00222a">Clauses {_e(a1["Clauses"])}</div></div>')
+                for _, a2 in l2[l2["Parent"] == a1["ID"]].iterrows():
+                    html += (f'<div style="border:2px solid {acc};border-radius:10px;padding:8px 10px;margin:0 0 8px 0;background:#fff">'
+                             f'<div style="display:flex;justify-content:space-between;gap:6px;align-items:flex-start">'
+                             f'<div style="font-weight:700;color:#00222a;font-size:.9rem">{_e(a2["ID"])} · {_e(a2["Title"])}</div>'
+                             f'{chip("§ " + a2["Clauses"], "#00839B", "#fff")}</div>')
+                    kids = l3[l3["Parent"] == a2["ID"]]
+                    if kids.empty:
+                        html += '<div style="font-size:.74rem;color:#7a8b8f;margin-top:4px">Level III drivers to be populated</div>'
+                    for _, a3 in kids.iterrows():
+                        vds = split_refs(a3["Value drivers"])
+                        kps = split_refs(a3["Key processes"])
+                        rs = risks_for(vds)
+                        n_tag = int(rs["Management systems"].map(lambda v: std in split_refs(v)).sum()) if not rs.empty else 0
+                        vd_chips = "".join(chip(v, "#bcd9ff", "#00222a", vt_name.get(v, "")) for v in vds) or chip("no value driver – gap", "#f7c6c6")
+                        kp_chips = "".join(chip(p, "#f2ede6", "#00222a", procs.get(p, {}).get("name", "unknown process")) for p in kps)
+                        html += (f'<div style="background:#f7fafb;border-left:4px solid #00839B;border-radius:6px;padding:6px 8px;margin-top:6px">'
+                                 f'<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px"><div style="font-size:.8rem;font-weight:700;color:#00222a">'
+                                 f'{_e(a3["ID"])} {_e(a3["Title"])}</div>{owner_badge(a3["Owner function"])}</div>'
+                                 f'<div style="font-size:.72rem;color:#255a64;margin:2px 0">KPI: {_e(a3["KPI"])}</div>'
+                                 f'<div>{vd_chips}</div><div>{kp_chips}</div>'
+                                 f'<div style="font-size:.68rem;color:#255a64;margin-top:2px">§ {_e(a3["Clauses"])} · '
+                                 f'{len(rs)} risks on linked drivers ({n_tag} tagged {_e(std)})</div></div>')
+                    html += "</div>"
+                col.markdown(html, unsafe_allow_html=True)
+            st.markdown(
+                '<div style="font-size:.76rem;color:#255a64;margin-top:4px">'
+                + chip("3.x.y", "#bcd9ff") + " shareholder-value driver it contributes to (hover for name) · "
+                + chip("XXX-P00", "#f2ede6") + " key process (IV-A) · "
+                + owner_badge("CEO") + " accountable executive · Risk counts come from the Trident risk register.</div>",
+                unsafe_allow_html=True)
+            if not l3.empty:
+                st.markdown("---")
+                pick = st.selectbox("Open a Level III driver", [f'{r["ID"]} · {r["Title"]}' for _, r in l3.iterrows()],
+                                    key=f"iso_pick_{std}")
+                r3 = l3[l3["ID"] == pick.split(" · ")[0]].iloc[0]
+                a, b = st.columns(2)
+                with a:
+                    st.markdown(f"**Key processes – {r3['ID']}**")
+                    rows = [{"Process ID": p, "Process": procs.get(p, {}).get("name", "– not found –"),
+                             "Department": procs.get(p, {}).get("dept", ""),
+                             f"Tagged {std}": "Yes" if std in split_refs(procs.get(p, {}).get("ms", "")) else "No"}
+                            for p in split_refs(r3["Key processes"])]
+                    st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+                    st.markdown("**Shareholder-value drivers**")
+                    st.dataframe(pd.DataFrame([{"Ref": v, "Value driver": vt_name.get(v, "")} for v in split_refs(r3["Value drivers"])]),
+                                 hide_index=True, use_container_width=True)
+                with b:
+                    st.markdown("**Risks on the linked value drivers**")
+                    rs = risks_for(split_refs(r3["Value drivers"]))
+                    if rs.empty:
+                        st.caption("No risks on these drivers yet.")
+                    else:
+                        show = rs[["Risk ID", "Risk title", "Risk owner", "Residual score", "Management systems"]].sort_values("Risk ID")
+                        st.dataframe(show, hide_index=True, use_container_width=True, height=min(420, 36 * (len(show) + 1)))
+
+    with t_proc:
+        rows = [{"Process ID": pid, "Process": p["name"], "Department": p["dept"], "Management systems": p["ms"],
+                 "Supports value drivers": p["drivers"],
+                 "Used by drivers": "; ".join(r["ID"] for _, r in l3.iterrows() if pid in split_refs(r["Key processes"]))}
+                for pid, p in procs.items() if std in split_refs(p["ms"])]
+        dfp = pd.DataFrame(rows)
+        st.write(f"All processes tagged **{std}** across the departments – the same processes as in each department's IV-A. "
+                 "Change the tag in the department's process library.")
+        c = st.columns(3)
+        c[0].metric(f"Processes tagged {std}", len(dfp))
+        c[1].metric("Departments", dfp["Department"].nunique() if not dfp.empty else 0)
+        c[2].metric("Not used by any Level III driver", int((dfp["Used by drivers"] == "").sum()) if not dfp.empty else 0)
+        if not dfp.empty:
+            st.dataframe(dfp.sort_values("Process ID"), hide_index=True, use_container_width=True, height=min(700, 36 * (len(dfp) + 1)))
+
+    with t_risk:
+        if risks.empty:
+            st.info("The risk register is empty.")
+        else:
+            vd3 = {v for x in l3["Value drivers"] for v in split_refs(x)} or set(split_refs(lvl0["Value drivers"].iloc[0] if not lvl0.empty else ""))
+            tagged = risks["Management systems"].map(lambda v: std in split_refs(v))
+            linked = risks["Level 3 drivers"].map(lambda v: bool(vd3 & set(split_refs(v))))
+            sub = risks[tagged | linked].copy()
+            sub[f"Tagged {std}"] = tagged[tagged | linked].map({True: "Yes", False: ""})
+            st.write(f"Risks from the one Trident register that are tagged **{std}** or sit on a shareholder-value driver used in this hierarchy. "
+                     "Same risk, same score – the hierarchy is just another view.")
+            c = st.columns(3)
+            c[0].metric("Risks in view", len(sub))
+            c[1].metric(f"Tagged {std}", int(tagged.sum()))
+            c[2].metric("Linked via value drivers only", int((linked & ~tagged).sum()))
+            cols = [x for x in ["Risk ID", "Risk title", "Risk owner", "Level 3 drivers", "Residual score", "Status", "Management systems", f"Tagged {std}"] if x in sub.columns]
+            st.dataframe(sub.sort_values("Risk ID")[cols], hide_index=True, use_container_width=True, height=min(700, 36 * (len(sub) + 1)))
+
+    with t_cov:
+        a, b = st.columns(2)
+        with a:
+            st.markdown(f"**{std} clauses covered by the hierarchy**")
+            clauses = ISO_CLAUSES.get(std, [])
+            if not clauses:
+                st.caption("Clause list follows when the hierarchy is populated.")
+            else:
+                def covers(cl, field):
+                    return any(x == cl or x.startswith(cl + ".") or cl.startswith(x + ".") for x in split_refs(field))
+                rows = []
+                for cl, nm in clauses:
+                    ids = [r["ID"] for _, r in obj[obj["Level"].isin(["0", "I", "II", "III"])].iterrows() if covers(cl, r["Clauses"])]
+                    rows.append({"Clause": cl, "Requirement": nm, "Covered by": "; ".join(ids), "Status": "Covered" if ids else "Gap"})
+                cdf = pd.DataFrame(rows)
+                st.metric("Clauses covered", f"{int((cdf['Status'] == 'Covered').sum())} of {len(cdf)}")
+                st.dataframe(cdf, hide_index=True, use_container_width=True, height=36 * (len(cdf) + 1))
+        with b:
+            st.markdown("**Shareholder-value drivers feeding this hierarchy**")
+            rows = []
+            for cdr in catalog:
+                ids = [r["ID"] for _, r in l3.iterrows() if cdr["reference"] in split_refs(r["Value drivers"])]
+                if ids:
+                    rows.append({"Ref": cdr["reference"], "Value driver": cdr["driver"], f"{std} drivers": "; ".join(ids)})
+            if rows:
+                st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True, height=36 * (len(rows) + 1))
+                st.caption(f"{len(rows)} of {len(catalog)} shareholder-value drivers carry {std} work. "
+                           "Improving these drivers improves both quality and shareholder value.")
+            else:
+                st.caption("Populated with Level III.")
+
+    with t_edit:
+        st.caption("Master: CS&BDO. Edit levels, clauses, KPIs, owners, value-driver links and key processes. "
+                   "IDs: Level I = X1, Level II = X1.1, Level III = X1.1.1; Parent = the ID one level up.")
+        input_zone_banner(f"{std} objective hierarchy — editable")
+        ed = st.data_editor(obj, hide_index=True, use_container_width=True, num_rows="dynamic", height=520, key=f"iso_edit_{std}",
+                            column_config={"Standard": st.column_config.SelectboxColumn(options=list(ISO_VIEW_STYLE)),
+                                           "Level": st.column_config.SelectboxColumn(options=["0", "I", "II", "III"]),
+                                           "Owner function": st.column_config.SelectboxColumn(options=FUNCTION_NAMES),
+                                           "Status": st.column_config.SelectboxColumn(options=["Draft", "To populate", "Agreed"]),
+                                           "Title": st.column_config.TextColumn(width="large")})
+        if st.button("Save hierarchy", type="primary", key=f"iso_save_{std}"):
+            ed = ed.fillna("").astype(str)
+            ed.loc[ed["Standard"].str.strip() == "", "Standard"] = std
+            out = pd.concat([allo[allo["Standard"] != std], ed], ignore_index=True)
+            out.to_csv(iso_objectives_path(), index=False)
+            st.success("Saved.")
+            st.rerun()
+
+
 def render_about_imers():
     st.subheader("IMS + ERM + our value tree = IMERS")
     t_eq, t_31k, t_map, t_iso, t_abbr, t_deck = st.tabs(["What IMERS is", "ISO 31000", "IV-B · Risk process map", "Risk, ISO & UniSea", "Abbreviations", "Presentation"])
@@ -6204,15 +6467,36 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
+st.markdown(
+    """
+    <style>
+    .st-key-imers_view [role="radiogroup"]{gap:8px !important;flex-wrap:wrap;margin-bottom:10px}
+    .st-key-imers_view [role="radiogroup"] label{margin:0 !important;padding:8px 16px !important;border-radius:10px;
+        background:#f2ede6;border:2px solid #00222a;cursor:pointer}
+    .st-key-imers_view [role="radiogroup"] label > div:first-child:not(:has([data-testid="stMarkdownContainer"])){display:none}
+    .st-key-imers_view [role="radiogroup"] label p{font-size:.98rem;font-weight:800;color:#00222a;white-space:nowrap}
+    .st-key-imers_view [role="radiogroup"] label:has(input:checked){background:#00222a}
+    .st-key-imers_view [role="radiogroup"] label:has(input:checked) p{color:#caff74}
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+with st.container(key="imers_view"):
+    imers_view = st.radio("IMERS view", IMERS_VIEWS, horizontal=True, label_visibility="collapsed", key="imers_view_radio")
+if imers_view != IMERS_VIEWS[0]:
+    render_iso_view(IMERS_VIEW_STANDARD[imers_view])
+    st.stop()
+_keep_folder = st.session_state.get("_folder_keep", DEFAULT_FOLDER)
 with st.container(key="folder_tabs"):
     selected_folder = st.radio(
         "Department folder",
         folder_labels,
-        index=folder_labels.index(DEFAULT_FOLDER),
+        index=folder_labels.index(_keep_folder) if _keep_folder in folder_labels else folder_labels.index(DEFAULT_FOLDER),
         horizontal=True,
         label_visibility="collapsed",
         key="department_folder",
     )
+st.session_state["_folder_keep"] = selected_folder
 _folder_label, selected_function, folder_registers = next(f for f in FOLDERS if f[0] == selected_folder)
 if len(folder_registers) > 1:
     selected_register = st.selectbox(

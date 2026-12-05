@@ -61,3 +61,69 @@ ISO 45001,II,S2.2,S2,Sickness absence and health follow-up,6.1.2; 8.1,,,,,To pop
 ISO 45001,II,S3.1,S3,Leadership and worker participation,5.1; 5.4,,,,,To populate
 ISO 45001,II,S3.2,S3,Competence and training,7.2,,,,,To populate
 ISO 45001,II,S3.3,S3,Incidents investigated and learned from,10.2,,,,,To populate
+ISO 55001,0,A0,,"The fleet creates the most value over its whole life – safe, available and at the right cost",4.1; 4.2; 4.4,Fleet availability; life-cycle cost per vessel; ROIC per vessel,Vessel Operations,3.1.2; 3.3.5; 3.5.2,,Draft
+ISO 55001,I,A1,A0,Plan the fleet for value,4.4; 5.2; 6.2,,Strategy & Business Development,,,Draft
+ISO 55001,I,A2,A0,Run and maintain the fleet,8.1; 9.1,,Vessel Operations,,,Draft
+ISO 55001,I,A3,A0,"Invest, renew and dispose at the right time",6.2; 8.1; 9.3,,Strategy & Business Development,,,Draft
+ISO 55001,II,A1.1,A1,"Asset management policy, objectives and fleet plan (SAMP)",4.4; 5.2; 6.2,,Strategy & Business Development,,,Draft
+ISO 55001,II,A1.2,A1,Asset data and asset risk,6.1; 7.5,,Vessel Operations,,,Draft
+ISO 55001,II,A2.1,A2,Maintenance and condition,8.1,,Vessel Operations,,,Draft
+ISO 55001,II,A2.2,A2,Availability and performance,8.1; 9.1,,Vessel Operations,,,Draft
+ISO 55001,II,A2.3,A2,"Yards, suppliers and competence",7.1; 7.2; 8.1,,Vessel Operations,,,Draft
+ISO 55001,II,A3.1,A3,Investment and upgrade decisions,6.2; 8.1,,Strategy & Business Development,,,Draft
+ISO 55001,II,A3.2,A3,Renewal and disposal,6.2; 8.1,,Strategy & Business Development,,,Draft
+ISO 55001,II,A3.3,A3,Review and improvement,9.2; 9.3; 10,,CEO,,,Draft
+ISO 55001,III,A1.1.1,A1.1,"Fleet plan per vessel to 2035: role, remaining life and renewal year",4.4; 6.2,% vessels with a life-cycle plan,Strategy & Business Development,3.3.6; 3.5.4; 3.1.6,SBD-P06; SBD-P01,Draft
+ISO 55001,III,A1.1.2,A1.1,Asset objectives linked to the value drivers,5.2; 6.2,"Targets set for availability, life-cycle cost and residual value",Strategy & Business Development,3.3.5; 3.1.2,SBD-P12; OPS-P07,Draft
+ISO 55001,III,A1.2.1,A1.2,Asset register and condition data per vessel,7.5,"% vessels with complete register (PMS, class, condition)",Vessel Operations,3.3.5; 3.3.12,OPS-P10; ADM-P05,Draft
+ISO 55001,III,A1.2.2,A1.2,"Asset risks assessed – technical, obsolescence and OT cyber",6.1,% critical assets risk-assessed,Vessel Operations,3.3.5; 3.3.12,OPS-P10; SBD-P09,Draft
+ISO 55001,III,A2.1.1,A2.1,Planned maintenance on time and low backlog,8.1,PMS jobs on time %; overdue jobs,Vessel Operations,3.4.2; 3.3.5,OPS-P10; OPS-P03,Draft
+ISO 55001,III,A2.1.2,A2.1,Docking and maintenance capex within plan,8.1,Capex vs plan; docking days vs plan,Vessel Operations,3.4.2; 3.1.2,OPS-P03; FIN-P01,Draft
+ISO 55001,III,A2.2.1,A2.2,High availability and low off-hire,8.1; 9.1,Off-hire %; technical downtime,Vessel Operations,3.1.2; 3.1.4,OPS-P04; OPS-P07,Draft
+ISO 55001,III,A2.2.2,A2.2,Energy and fuel use per vessel,9.1,Fuel per operating hour,Vessel Operations,3.1.5; 3.3.10,OPS-P05; HSQ-P05,Draft
+ISO 55001,III,A2.3.1,A2.3,Yards and suppliers evaluated,8.1,% critical suppliers evaluated,Vessel Operations,3.4.2; 3.2.1,OPS-P09; OPS-P03,Draft
+ISO 55001,III,A2.3.2,A2.3,Competent crew and technical staff for the assets,7.1; 7.2,Certificates valid; competence-matrix coverage,HR,3.1.7; 3.3.9,HR-P04; HR-P09,Draft
+ISO 55001,III,A3.1.1,A3.1,"Investment cases with life-cycle cost and residual value (newbuilds, reconstruction)",6.2; 8.1,% cases with life-cycle cost and residual value,Strategy & Business Development,3.2.1; 3.1.6; 3.5.2,SBD-P04; SBD-P07; CEO-P03,Draft
+ISO 55001,III,A3.1.2,A3.1,Post-investment review per vessel,9.1,ROIC per vessel vs business case,Finance,3.5.2,FIN-P08,Draft
+ISO 55001,III,A3.2.1,A3.2,Renewal timing and divestments decided on value,6.2; 8.1,Vessels past planned renewal year; sale value vs book value,Strategy & Business Development,3.3.6; 3.5.4,SBD-P06; SBD-P13,Draft
+ISO 55001,III,A3.2.2,A3.2,Second-hand and sale-leaseback acquisitions assessed on life-cycle value,6.2,% deals with condition survey and life-cycle cost,Strategy & Business Development,3.2.2,SBD-P03; SBD-P08; LEG-P05,Draft
+ISO 55001,III,A3.3.1,A3.3,Asset management reviewed in the management review,9.2; 9.3; 10,Review held; actions closed,CEO,3.3.7,CEO-P05; HSQ-P04,Draft
+ISO 37000,0,G0,,The board and management govern Trident for lasting value for owners and stakeholders,Purpose; Value generation,Equity value development; governance review completed yearly,CEO,3.5.1; 3.3.7,,Draft
+ISO 37000,I,G1,G0,Direction,Purpose; Value generation; Strategy,,CEO,,,Draft
+ISO 37000,I,G2,G0,Oversight,Oversight; Risk governance; Data and decisions,,CEO,,,Draft
+ISO 37000,I,G3,G0,Accountability and engagement,Accountability; Leadership; Stakeholder engagement; Social responsibility; Viability and performance over time,,CEO,,,Draft
+ISO 37000,II,G1.1,G1,Purpose and value generation model,Purpose; Value generation,,CEO,,,Draft
+ISO 37000,II,G1.2,G1,Strategy,Strategy,,CEO,,,Draft
+ISO 37000,II,G2.1,G2,"Oversight of performance, capital and risk",Oversight; Risk governance,,CEO,,,Draft
+ISO 37000,II,G2.2,G2,Data and decisions,Data and decisions,,Finance,,,Draft
+ISO 37000,II,G3.1,G3,Accountability and leadership,Accountability; Leadership,,CEO,,,Draft
+ISO 37000,II,G3.2,G3,Stakeholders and social responsibility,Stakeholder engagement; Social responsibility,,Strategy & Business Development,,,Draft
+ISO 37000,II,G3.3,G3,Viability over time,Viability and performance over time,,Finance,,,Draft
+ISO 37000,III,G1.1.1,G1.1,The value tree (Level 0–III) approved by the board as Trident's value generation model,Purpose; Value generation,Value tree reviewed and approved yearly,CEO,3.5.1; 3.3.8,CEO-P01; CEO-P06; SBD-P01,Draft
+ISO 37000,III,G1.2.1,G1.2,Operating Agenda and business plan linked to the drivers,Strategy,"% drivers with owner, KPI and target",Strategy & Business Development,3.3.8; 3.1.1,SBD-P05; SBD-P12,Draft
+ISO 37000,III,G2.1.1,G2.1,Board receives the Enterprise Risk Register and approves risk appetite,Oversight; Risk governance,Quarterly risk report; appetite approved yearly,CEO,3.3.7,CEO-P06; SBD-P09,Draft
+ISO 37000,III,G2.1.2,G2.1,Capital allocated against return and risk criteria,Oversight,% investments through the investment gates,CEO,3.5.1; 3.5.2; 3.5.3,CEO-P03; SBD-P07,Draft
+ISO 37000,III,G2.2.1,G2.2,Reliable management reporting and KPIs,Data and decisions,Reports on time and reconciled,Finance,3.3.7; 3.3.4,FIN-P02; ADM-P05,Draft
+ISO 37000,III,G3.1.1,G3.1,One accountable executive per driver and clear authorities,Accountability,All drivers with one owner; authority matrix up to date,CEO,3.3.8; 3.3.7,LEG-P04; CEO-P02,Draft
+ISO 37000,III,G3.1.2,G3.1,Code of conduct and speak-up culture,Leadership; Accountability,Training completion; concerns handled,Legal & Compliance,3.3.11,LEG-P07; LEG-P10,Draft
+ISO 37000,III,G3.2.1,G3.2,Stakeholder alignment and sustainability reporting,Stakeholder engagement; Social responsibility,VSME statement published; stakeholder map updated,Strategy & Business Development,3.3.10; 3.3.1,SBD-P10; SBD-P11,Draft
+ISO 37000,III,G3.3.1,G3.3,Financial headroom through the cycle,Viability and performance over time,NIBD/EBITDA vs policy; liquidity and covenant headroom,Finance,3.5.5; 3.5.6; 3.5.7,FIN-P05; FIN-P03,Draft
+ISO 37000,III,G3.3.2,G3.3,Succession and key-person cover,Viability and performance over time; Leadership,Succession plans for executives and skippers,HR,3.3.9,HR-P06,Draft
+ISO 10014,0,V0,,"Quality pays: better quality shows up in EBITDA, cash and the multiple",Customer focus; Improvement,Cost of poor quality in NOK; benefits realised from improvement actions,CEO,3.1.2; 3.3.4; 3.1.5,,Draft
+ISO 10014,I,V1,V0,Know what poor quality costs,Evidence-based decision making; Customer focus,,Finance,,,Draft
+ISO 10014,I,V2,V0,Invest in quality where it pays,Leadership; Engagement of people; Process approach; Relationship management,,Vessel Operations,,,Draft
+ISO 10014,I,V3,V0,Realise and prove the benefits,Improvement; Evidence-based decision making,,Strategy & Business Development,,,Draft
+ISO 10014,II,V1.1,V1,Cost of poor quality measured,Evidence-based decision making,,Finance,,,Draft
+ISO 10014,II,V1.2,V1,Customer value and loyalty,Customer focus; Relationship management,,Commercial,,,Draft
+ISO 10014,II,V2.1,V2,People and leadership,Leadership; Engagement of people,,HR,,,Draft
+ISO 10014,II,V2.2,V2,Processes and suppliers,Process approach; Relationship management,,Vessel Operations,,,Draft
+ISO 10014,II,V3.1,V3,Improvement with a business case,Improvement,,Strategy & Business Development,,,Draft
+ISO 10014,II,V3.2,V3,Benefits tracked in reporting,Evidence-based decision making,,Finance,,,Draft
+ISO 10014,III,V1.1.1,V1.1,"Cost of off-hire, rework and claims per vessel",Evidence-based decision making,"NOK lost to off-hire, claims and rework",Finance,3.1.2; 3.3.4,FIN-P02; OPS-P04; LEG-P09,Draft
+ISO 10014,III,V1.1.2,V1.1,"Cost of sickness absence and turnover (temps, overtime, recruitment, training)",Evidence-based decision making; Engagement of people,NOK per vessel per year,HR,3.1.7; 3.1.5,HR-P05; HR-P07; FIN-P02,Draft
+ISO 10014,III,V1.2.1,V1.2,Customer satisfaction linked to renewals and rates,Customer focus; Relationship management,Renewal rate vs satisfaction score,Commercial,3.3.3; 3.3.2; 3.1.1,COM-P05; COM-P03,Draft
+ISO 10014,III,V2.1.1,V2.1,Leadership and stable teams on board pay back in availability,Leadership; Engagement of people,Off-hire and deviations on vessels with stable teams vs others,HR,3.1.7; 3.3.9; 3.1.2,HR-P06; HR-P09,Draft
+ISO 10014,III,V2.2.1,V2.2,Preventive maintenance costs less than breakdowns,Process approach,Planned vs unplanned maintenance cost,Vessel Operations,3.4.2; 3.1.2,OPS-P10; OPS-P03,Draft
+ISO 10014,III,V2.2.2,V2.2,Cost of supplier and yard deviations,Relationship management,Cost of supplier deviations,Vessel Operations,3.1.5; 3.4.2,OPS-P09,Draft
+ISO 10014,III,V3.1.1,V3.1,Improvement actions with a simple business case,Improvement,% improvement actions with expected NOK effect,Strategy & Business Development,3.3.4; 3.1.5,SBD-P12; HSQ-P03,Draft
+ISO 10014,III,V3.2.1,V3.2,Quality benefits shown in the monthly report,Evidence-based decision making,Benefits realised vs expected,Finance,3.3.7,FIN-P02; CEO-P05,Draft

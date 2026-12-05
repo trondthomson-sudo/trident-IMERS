@@ -2470,8 +2470,10 @@ def render_iso31000():
 # Each ISO view is an objective hierarchy (Level 0–III) built on the same value tree,
 # processes and risk register as the shareholder-value view.
 # ---------------------------------------------------------------------------
-IMERS_VIEWS = ["1 · Shareholder value", "2 · ISO 9001 Quality", "3 · ISO 14001 Environment", "4 · ISO 45001 OH&S"]
-IMERS_VIEW_STANDARD = {IMERS_VIEWS[1]: "ISO 9001", IMERS_VIEWS[2]: "ISO 14001", IMERS_VIEWS[3]: "ISO 45001"}
+IMERS_VIEWS = ["1 · Shareholder value", "2 · ISO 9001 Quality", "3 · ISO 14001 Environment", "4 · ISO 45001 OH&S",
+               "5 · ISO 55001 Assets", "6 · ISO 37000 Governance", "7 · ISO 10014 Value of quality"]
+IMERS_VIEW_STANDARD = {IMERS_VIEWS[1]: "ISO 9001", IMERS_VIEWS[2]: "ISO 14001", IMERS_VIEWS[3]: "ISO 45001",
+                       IMERS_VIEWS[4]: "ISO 55001", IMERS_VIEWS[5]: "ISO 37000", IMERS_VIEWS[6]: "ISO 10014"}
 ISO_OBJECTIVE_COLUMNS = ["Standard", "Level", "ID", "Parent", "Title", "Clauses", "KPI", "Owner function",
                          "Value drivers", "Key processes", "Status"]
 ISO_VIEW_STYLE = {
@@ -2481,6 +2483,12 @@ ISO_VIEW_STYLE = {
                   "ISO 14001 asks us to enhance environmental performance, fulfil compliance obligations and achieve environmental objectives (clause 1)."},
     "ISO 45001": {"accent": "#ffd8a8", "name": "Occupational health & safety", "purpose":
                   "ISO 45001 asks us to prevent work-related injury and ill health and provide safe and healthy workplaces (clause 1)."},
+    "ISO 55001": {"accent": "#c9e6d4", "name": "Asset management", "purpose":
+                  "ISO 55001 asks us to realise value from our assets over their whole life – how we plan, acquire, maintain, upgrade and dispose of the fleet. Trident uses it as a reference, not for certification."},
+    "ISO 37000": {"accent": "#e6dcf2", "name": "Governance of organizations", "purpose":
+                  "ISO 37000 is a guideline for how the board and management govern for lasting value – purpose, strategy, oversight, accountability and viability. It cannot be certified; Trident uses it as a reference."},
+    "ISO 10014": {"accent": "#fbe3c4", "name": "Financial benefits of quality", "purpose":
+                  "ISO 10014 is a guideline for realising financial and economic benefits from quality management – it puts a price on poor quality and on improvement. It cannot be certified; Trident uses it as a method."},
 }
 ISO_CLAUSES = {
     "ISO 9001": [("4", "Context of the organization"), ("5", "Leadership"), ("5.1.1", "Leadership – quality culture and ethical behaviour (new 2026)"), ("6.1", "Risks and opportunities"), ("6.2", "Quality objectives"),
@@ -2489,6 +2497,16 @@ ISO_CLAUSES = {
                  ("8.5", "Production and service provision"), ("8.6", "Release of services"), ("8.7", "Nonconforming outputs"),
                  ("9.1", "Monitoring, measurement, analysis"), ("9.1.2", "Customer satisfaction"), ("9.2", "Internal audit"),
                  ("9.3", "Management review"), ("10.2", "Nonconformity and corrective action"), ("10.3", "Continual improvement")],
+    "ISO 55001": [("4", "Context of the organization"), ("4.4", "Asset management system incl. strategic asset management plan (SAMP)"),
+                  ("5", "Leadership"), ("5.2", "Asset management policy"), ("6.1", "Risks and opportunities"),
+                  ("6.2", "Asset management objectives and planning"), ("7.1", "Resources"), ("7.2", "Competence"),
+                  ("7.5", "Documented information"), ("8.1", "Operational planning and control"), ("9.1", "Monitoring and evaluation"),
+                  ("9.2", "Internal audit"), ("9.3", "Management review"), ("10", "Improvement")],
+    "ISO 37000": [(x, "Governance principle") for x in ["Purpose", "Value generation", "Strategy", "Oversight", "Accountability",
+                  "Stakeholder engagement", "Leadership", "Data and decisions", "Risk governance", "Social responsibility",
+                  "Viability and performance over time"]],
+    "ISO 10014": [(x, "Quality management principle") for x in ["Customer focus", "Leadership", "Engagement of people", "Process approach",
+                  "Improvement", "Evidence-based decision making", "Relationship management"]]
 }
 
 
@@ -2565,7 +2583,7 @@ def render_iso_view(std):
     with t_map:
         st.write(style["purpose"] + " The hierarchy breaks that purpose down the same way the value tree breaks down shareholder value: "
                  "Level 0 goal → Level I levers → Level II pillars → Level III drivers with a KPI and one accountable executive. "
-                 "Each Level III driver points to the shareholder-value drivers (3.x.y) and the processes it relies on, so quality work and "
+                 "Each Level III driver points to the shareholder-value drivers (3.x.y) and the processes it relies on, so this work and "
                  "value creation are steered as one.")
         if lvl0.empty:
             st.info("No objective hierarchy defined yet.")
@@ -2657,12 +2675,12 @@ def render_iso_view(std):
         rows = [{"Process ID": pid, "Process": p["name"], "Department": p["dept"], "Management systems": p["ms"],
                  "Supports value drivers": p["drivers"],
                  "Used by drivers": "; ".join(r["ID"] for _, r in l3.iterrows() if pid in split_refs(r["Key processes"]))}
-                for pid, p in procs.items() if std in split_refs(p["ms"])]
+                for pid, p in procs.items() if std in split_refs(p["ms"]) or any(pid in split_refs(v) for v in l3["Key processes"])]
         dfp = pd.DataFrame(rows)
-        st.write(f"All processes tagged **{std}** across the departments – the same processes as in each department's IV-A. "
+        st.write(f"Processes tagged **{std}** or used as key processes in this hierarchy – the same processes as in each department's IV-A. "
                  "Change the tag in the department's process library.")
         c = st.columns(3)
-        c[0].metric(f"Processes tagged {std}", len(dfp))
+        c[0].metric("Processes in view", len(dfp))
         c[1].metric("Departments", dfp["Department"].nunique() if not dfp.empty else 0)
         c[2].metric("Not used by any Level III driver", int((dfp["Used by drivers"] == "").sum()) if not dfp.empty else 0)
         if not dfp.empty:
@@ -2689,7 +2707,7 @@ def render_iso_view(std):
     with t_cov:
         a, b = st.columns(2)
         with a:
-            st.markdown(f"**{std} clauses covered by the hierarchy**")
+            st.markdown(f"**{std} clauses / principles covered by the hierarchy**")
             clauses = ISO_CLAUSES.get(std, [])
             if not clauses:
                 st.caption("Clause list follows when the hierarchy is populated.")

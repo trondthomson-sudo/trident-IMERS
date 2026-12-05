@@ -2846,7 +2846,7 @@ def render_imers_memo():
     docx_p, pdf_p = exp / "IMERS_oversikt_notat.docx", exp / "IMERS_oversikt_notat.pdf"
     det_docx = exp / "IMERS_ISO_notat_detaljert.docx"
     st.markdown("**Notat: IMERS – én verdimodell, mange styringsperspektiver**")
-    st.caption("Oversikt over verditreet, Operating Agenda, ISO og ERM – og hvordan verdidriverne følges opp · til konsernledelsen · fra CS&BDO · utkast, desember 2026 · internt")
+    st.caption("Oversikt over verditreet, Operating Agenda, ISO og ERM – og hvordan verdidriverne følges opp · til konsernledelsen · fra CS&BDO · til orientering, desember 2026 · internt")
     c1, c2, c3 = st.columns([1, 1, 2])
     if det_docx.exists():
         c3.download_button("Bakgrunnsnotat, detaljert (Word)", det_docx.read_bytes(), file_name="IMERS_bakgrunnsnotat_detaljert.docx",
@@ -6636,12 +6636,22 @@ st.markdown(
     .st-key-imers_view [role="radiogroup"] label p{font-size:.98rem;font-weight:800;color:#00222a;white-space:nowrap}
     .st-key-imers_view [role="radiogroup"] label:has(input:checked){background:#00222a}
     .st-key-imers_view [role="radiogroup"] label:has(input:checked) p{color:#caff74}
+    /* ISO standards Trident follows today (ISO 9001, ISO 14001) */
+    .st-key-imers_view [role="radiogroup"] > div:nth-child(2) label,
+    .st-key-imers_view [role="radiogroup"] > div:nth-child(3) label{background:#bcd9ff;border-color:#00839B}
+    .st-key-imers_view [role="radiogroup"] > div:nth-child(2) label:has(input:checked),
+    .st-key-imers_view [role="radiogroup"] > div:nth-child(3) label:has(input:checked){background:#00222a;border-color:#00222a}
     </style>
     """,
     unsafe_allow_html=True,
 )
 with st.container(key="imers_view"):
     imers_view = st.radio("IMERS view", IMERS_VIEWS, horizontal=True, label_visibility="collapsed", key="imers_view_radio")
+st.markdown('<div style="font-size:.78rem;color:#255a64;margin:-4px 0 10px 2px">'
+            '<span style="display:inline-block;width:12px;height:12px;background:#bcd9ff;border:1px solid #00839B;border-radius:3px;vertical-align:-1px"></span>'
+            ' ISO standards Trident follows today &nbsp;·&nbsp; '
+            '<span style="display:inline-block;width:12px;height:12px;background:#f2ede6;border:1px solid #00222a;border-radius:3px;vertical-align:-1px"></span>'
+            ' reference – no commitment to certification</div>', unsafe_allow_html=True)
 if imers_view != IMERS_VIEWS[0]:
     render_iso_view(IMERS_VIEW_STANDARD[imers_view])
     st.stop()

@@ -2317,9 +2317,9 @@ def render_imers_equation():
               '<div style="font-size:2.4rem;font-weight:800">IMERS</div>'
               '<div style="font-size:1.15rem;font-weight:600;margin-bottom:18px">Integrated Management &amp; Enterprise Risk System</div>'
               '<p>IMS, ERM and our value tree in one model.</p>'
-              '<p>Every process and every risk traces to a value driver – and every driver to shareholder value.</p>'
+              '<p>Every process supports one or more value drivers, every risk is handled by one or more processes – and every driver traces to shareholder value.</p>'
               '<p>The risk method follows ISO 31000:2018 (risk management – guidelines).</p>'
-              '<p><b>One owner. One process. One risk view.</b></p></div>')
+              '<p><b>One owner for each driver, process and risk. One register. Full traceability.</b></p></div>')
     html = ('<div style="display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr 40px 1fr;gap:0;align-items:stretch">'
             + col(*cols[0]) + op("+") + col(*cols[1]) + op("+") + col(*cols[2]) + op("=") + result + "</div>")
     st.markdown(html, unsafe_allow_html=True)
@@ -2725,9 +2725,45 @@ def render_iso_view(std):
             st.rerun()
 
 
+def render_imers_memo():
+    exp = DATA_DIR / EXPORTS_DIR_NAME
+    docx_p, pdf_p = exp / "IMERS_ISO_notat.docx", exp / "IMERS_ISO_notat.pdf"
+    st.markdown("**Notat: IMERS – verdimaksimering og kobling til ISO 9001, 14001, 45001 og 45003**")
+    st.caption("Til konsernledelsen · fra CS&BDO · utkast til diskusjon, desember 2026 · internt")
+    c1, c2, _ = st.columns([1, 1, 2])
+    if docx_p.exists():
+        c1.download_button("Last ned notatet (Word)", docx_p.read_bytes(), file_name="IMERS_verdimaksimering_og_ISO_notat.docx",
+                           mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document", key="dl_memo_docx")
+    if pdf_p.exists():
+        c2.download_button("Last ned notatet (PDF)", pdf_p.read_bytes(), file_name="IMERS_verdimaksimering_og_ISO_notat.pdf",
+                           mime="application/pdf", key="dl_memo_pdf")
+    figs = [("notat_fig/fig1.png", "Figur 1 · Én eier – mange koblinger",
+             "Verdidrivere, prosesser og risikoer er koblet på kryss: en prosess støtter ofte flere drivere, og en risiko håndteres ofte av flere prosesser. "
+             "Hvert element har likevel én eier, og hver risiko én primær driver som avgjør hvem som vurderer den."),
+            ("notat_fig/fig2.png", "Figur 2 · ISO-dekning av de 35 verdidriverne",
+             "Dekket (8): ISO stiller krav til hvordan driveren leveres. Delvis (12): ISO dekker prosessdisiplinen, ikke pris, vilkår eller avkastning. "
+             "Ikke dekket (15): kapital, finansiering, M&A og kontantstrøm styres med andre rammeverk (notatets kapittel 7).")]
+    for rel, title, text_ in figs:
+        pth = exp / rel
+        if pth.exists():
+            st.markdown(f"##### {title}")
+            st.caption(text_)
+            st.image(str(pth), use_container_width=True)
+    pages = sorted((exp / "notat_pages").glob("page-*.jpg"))
+    if pages:
+        st.markdown("##### Les notatet")
+        n = st.slider("Side", 1, len(pages), 1, key="memo_page_no")
+        l, m, r_ = st.columns([1, 3, 1])
+        m.image(str(pages[n - 1]), use_container_width=True)
+    elif not docx_p.exists():
+        st.info("Legg notatet i data/exports for å vise det her.")
+
+
 def render_about_imers():
     st.subheader("IMS + ERM + our value tree = IMERS")
-    t_eq, t_31k, t_map, t_iso, t_abbr, t_deck = st.tabs(["What IMERS is", "ISO 31000", "IV-B · Risk process map", "Risk, ISO & UniSea", "Abbreviations", "Presentation"])
+    t_eq, t_memo, t_31k, t_map, t_iso, t_abbr, t_deck = st.tabs(["What IMERS is", "Notat: IMERS og ISO", "ISO 31000", "IV-B · Risk process map", "Risk, ISO & UniSea", "Abbreviations", "Presentation"])
+    with t_memo:
+        render_imers_memo()
     with t_31k:
         render_iso31000()
     with t_iso:

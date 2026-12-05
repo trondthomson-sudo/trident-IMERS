@@ -2581,6 +2581,10 @@ def render_iso_view(std):
             c[2].metric("Level III drivers", n3)
             vd_all = sorted({v for x in l3["Value drivers"] for v in split_refs(x)}, key=lambda s: [int(p) for p in s.split(".")])
             c[3].metric("Shareholder-value drivers used", f"{len(vd_all)} of {len(catalog)}")
+            st.markdown('<style>details.iso-l2 summary::-webkit-details-marker{display:none}'
+                        'details.iso-l2[open] .iso-arrow{display:inline-block;transform:rotate(90deg)}</style>', unsafe_allow_html=True)
+            expand_all = st.toggle("Show all Level III drivers", value=False, key=f"iso_expand_{std}",
+                                   help="Click a Level II pillar to open or close its Level III drivers.")
             cols = st.columns(max(len(l1), 1))
             for col, (_, a1) in zip(cols, l1.iterrows()):
                 html = (f'<div style="background:{acc};border-radius:10px;padding:10px 12px;margin-bottom:8px">'
@@ -2588,11 +2592,15 @@ def render_iso_view(std):
                         f'<div style="font-size:1.1rem;font-weight:700;color:#00222a">{_e(a1["Title"])}</div>'
                         f'<div style="font-size:.74rem;color:#00222a">Clauses {_e(a1["Clauses"])}</div></div>')
                 for _, a2 in l2[l2["Parent"] == a1["ID"]].iterrows():
-                    html += (f'<div style="border:2px solid {acc};border-radius:10px;padding:8px 10px;margin:0 0 8px 0;background:#fff">'
-                             f'<div style="display:flex;justify-content:space-between;gap:6px;align-items:flex-start">'
-                             f'<div style="font-weight:700;color:#00222a;font-size:.9rem">{_e(a2["ID"])} · {_e(a2["Title"])}</div>'
-                             f'{chip("§ " + a2["Clauses"], "#00839B", "#fff")}</div>')
                     kids = l3[l3["Parent"] == a2["ID"]]
+                    owners2 = "".join(owner_badge(f) + " " for f in dict.fromkeys(kids["Owner function"])) if not kids.empty else ""
+                    html += (f'<details class="iso-l2"{" open" if expand_all else ""} style="border:2px solid {acc};border-radius:10px;padding:8px 10px;margin:0 0 8px 0;background:#fff">'
+                             f'<summary style="cursor:pointer;list-style:none">'
+                             f'<div style="display:flex;justify-content:space-between;gap:6px;align-items:flex-start">'
+                             f'<div style="font-weight:700;color:#00222a;font-size:.9rem"><span class="iso-arrow">▸</span> {_e(a2["ID"])} · {_e(a2["Title"])}</div>'
+                             f'{chip("§ " + a2["Clauses"], "#00839B", "#fff")}</div>'
+                             f'<div style="font-size:.72rem;color:#255a64;margin-top:3px">{len(kids)} Level III driver{"s" if len(kids) != 1 else ""} {owners2}</div>'
+                             f'</summary>')
                     if kids.empty:
                         html += '<div style="font-size:.74rem;color:#7a8b8f;margin-top:4px">Level III drivers to be populated</div>'
                     for _, a3 in kids.iterrows():
@@ -2609,7 +2617,7 @@ def render_iso_view(std):
                                  f'<div>{vd_chips}</div><div>{kp_chips}</div>'
                                  f'<div style="font-size:.68rem;color:#255a64;margin-top:2px">§ {_e(a3["Clauses"])} · '
                                  f'{len(rs)} risks on linked drivers ({n_tag} tagged {_e(std)})</div></div>')
-                    html += "</div>"
+                    html += "</details>"
                 col.markdown(html, unsafe_allow_html=True)
             st.markdown(
                 '<div style="font-size:.76rem;color:#255a64;margin-top:4px">'

@@ -122,7 +122,7 @@ DEPARTMENT_CODES = [
 ABBREVIATIONS = [
     ("AIP-01–03", "AIP's three value drivers – EBITDA, multiple and cash (Level I levers 1.1–1.3)"),
     ("PIL-01–05", "PIL = pillar: the five Level II value pillars 2.1–2.5. A fixed ID, so risks and processes stay tagged even if a pillar is renamed"),
-    ("3.x.y", "A Level III value driver: Level III · pillar x · driver y (35 agreed + 3.1.7 proposed)"),
+    ("3.x.y", "A Level III value driver: Level III · pillar x · driver y (36 in total, incl. 3.1.7 proposed)"),
     ("TRI-R009 · SBD-P04", "Risk ID: TRI (Trident) + R + number — risks belong to Trident, not to a department. Process ID: department code + P + number, e.g. Strategy & BD process no. 04"),
     ("EBITDA", "Earnings before interest, taxes, depreciation and amortisation"),
     ("EV", "Enterprise value"), ("NIBD", "Net interest-bearing debt"),
@@ -2301,7 +2301,7 @@ def render_imers_equation():
         ("Value tree", "WHY WE DO IT", "A map of how Trident creates value: our goal broken down step by step to each department's work.", [
             ("Shareholder value · Level 0", "Our overall goal: equity value ≈ EBITDA × multiple − net debt."),
             ("Levers · pillars · Levels 1–2", "3 levers (EBITDA, multiple, cash) and 5 pillars where value is made."),
-            ("Value driver · Level III", "35 concrete ways we create value (+ 3.1.7 proposed), e.g. 3.1.1 Rate uplift on existing vessels."),
+            ("Value driver · Level III", "36 concrete ways we create value (incl. 3.1.7 proposed), e.g. 3.1.1 Rate uplift on existing vessels."),
             ("Accountable executive", "The one executive who owns a value driver; others may contribute.")]),
     ]
     from html import escape as _e
@@ -2905,7 +2905,7 @@ PILLAR_OPTIONS = ["PIL-01 Organic EBITDA Growth", "PIL-02 Investment EBITDA Grow
 def render_candidate_drivers():
     st.subheader("Candidate value drivers")
     st.write(
-        "The 35 Level III drivers are our starting point, not the final list. While each department defines its processes, "
+        "The 36 Level III drivers (incl. 3.1.7 proposed) are our starting point, not the final list. While each department defines its processes, "
         "proposals for new, split or merged drivers are collected here – and decided together in one round "
         "(planned for the April calibration), so the value tree stays stable while the work is under way."
     )
@@ -3032,7 +3032,7 @@ def render_value_coverage():
     st.dataframe(by_pillar, hide_index=True, use_container_width=True)
     explain = [
         ("Pillar", "The five value pillars, PIL-01 to PIL-05 (Level II)."),
-        ("Drivers", "How many Level III value drivers sit under the pillar – 35 agreed plus 3.1.7 proposed."),
+        ("Drivers", "How many Level III value drivers sit under the pillar – 36 in total, incl. 3.1.7 proposed."),
         ("Covered", "Drivers with all three in place: an owner, a process and a risk."),
         ("Risks", "Risk links: a risk tagged to two drivers counts twice. What protects the value."),
         ("Processes", "ISO process links: one process can serve many drivers. What delivers the value."),

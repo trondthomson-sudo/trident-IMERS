@@ -2473,15 +2473,15 @@ ISO_OBJECTIVE_COLUMNS = ["Standard", "Level", "ID", "Parent", "Title", "Clauses"
                          "Value drivers", "Key processes", "Status"]
 ISO_VIEW_STYLE = {
     "ISO 9001": {"accent": "#bcd9ff", "name": "Quality", "purpose":
-                 "ISO 9001 asks us to consistently deliver what customers and regulators require, and to enhance customer satisfaction (clause 1)."},
+                 "ISO 9001:2026 asks us to consistently deliver what customers and regulators require and to enhance customer satisfaction (clause 1) – and, new in the 2026 edition, leaders must promote a quality culture and ethical behaviour (5.1.1) that everyone is aware of (7.3)."},
     "ISO 14001": {"accent": "#caff74", "name": "Environment", "purpose":
                   "ISO 14001 asks us to enhance environmental performance, fulfil compliance obligations and achieve environmental objectives (clause 1)."},
     "ISO 45001": {"accent": "#ffd8a8", "name": "Occupational health & safety", "purpose":
                   "ISO 45001 asks us to prevent work-related injury and ill health and provide safe and healthy workplaces (clause 1)."},
 }
 ISO_CLAUSES = {
-    "ISO 9001": [("4", "Context of the organization"), ("5", "Leadership"), ("6.1", "Risks and opportunities"), ("6.2", "Quality objectives"),
-                 ("6.3", "Planning of changes"), ("7.1", "Resources"), ("7.2", "Competence"), ("7.3", "Awareness"), ("7.5", "Documented information"),
+    "ISO 9001": [("4", "Context of the organization"), ("5", "Leadership"), ("5.1.1", "Leadership – quality culture and ethical behaviour (new 2026)"), ("6.1", "Risks and opportunities"), ("6.2", "Quality objectives"),
+                 ("6.3", "Planning of changes"), ("7.1", "Resources"), ("7.1.4", "Environment for the operation of processes"), ("7.2", "Competence"), ("7.3", "Awareness – incl. quality culture and ethics (2026)"), ("7.5", "Documented information"),
                  ("8.1", "Operational planning and control"), ("8.2", "Requirements for products and services"), ("8.4", "Externally provided processes"),
                  ("8.5", "Production and service provision"), ("8.6", "Release of services"), ("8.7", "Nonconforming outputs"),
                  ("9.1", "Monitoring, measurement, analysis"), ("9.1.2", "Customer satisfaction"), ("9.2", "Internal audit"),

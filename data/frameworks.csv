@@ -1,0 +1,29 @@
+Code,Standard or framework,Type,Status for Trident,What it covers for Trident,Evidence / who confirms
+9001,ISO 9001:2026 Quality,ISO – management system,Basis of the IMS,"Customer requirements, delivery, competence, nonconformities, improvement",Internal / external ISO audit
+14001,ISO 14001 Environment,ISO – management system,Basis of the IMS,"Environmental aspects, compliance obligations, emissions, waste",Internal / external ISO audit
+45001,ISO 45001 OH&S,ISO – management system,Reference – possible migration,"Hazards, safe work, worker participation, incidents",Internal audit (not certified)
+55001,ISO 55001 Asset management,ISO – management system,Reference – possible migration,"Life-cycle decisions for the fleet: acquire, maintain, upgrade, dispose",Internal audit (not certified)
+56001,ISO 56001 Innovation management,ISO – management system,Reference,Systematic development of new services and platforms (SFaaS),Internal review
+22301,ISO 22301 Business continuity,ISO – management system,Reference,"Continuity when vessels, systems or suppliers fail",Internal review
+27001,ISO 27001 Information security,ISO – management system,Reference – not in scope now,Information security; cyber is covered via ISM today,–
+37301,ISO 37301 Compliance management,ISO – management system,Reference,"Compliance obligations, sanctions, anti-corruption",Internal review
+50001,ISO 50001 Energy management,ISO – management system,Reference,Fuel and energy use per vessel,Internal review
+31000,ISO 31000 Risk management,ISO – guideline,Method in IMERS,"The risk method: principles, framework and process",Self-assessment (guideline)
+45003,ISO 45003 Psychosocial risk,ISO – guideline,Reference (guideline),"Workload, shifts, leadership – sickness absence and turnover",Self-assessment (guideline)
+37000,ISO 37000 Governance of organizations,ISO – guideline,Reference (guideline),"The board's role in value generation, strategy and oversight",Board evaluation
+10014,ISO 10014 Financial benefits of quality,ISO – guideline,Reference (guideline),Pricing the cost of poor quality – e.g. off-hire from crew issues,Self-assessment (guideline)
+ISM,"ISM Code (incl. cyber, MSC.428(98))",Maritime rules,Mandatory,"Safety management on board, DOC/SMC",Flag and class audits
+MLC,MLC 2006 (Norwegian Ship Labour Act),Maritime rules,Mandatory,"Manning, rest hours, crew welfare",Flag inspections
+CLASS,"Class and flag rules (IACS, incl. UR E26/E27)",Maritime rules,Mandatory,"Technical standard, surveys, cyber resilience of newbuilds",Class surveys
+BIMCO,BIMCO standard contracts (where relevant),Maritime rules,Reference,"Benchmark for charter, bareboat and SLB terms",Legal review
+IFRS,Accounting standard (IFRS / NGAAP),"Finance, reporting & governance",Mandatory,"Reporting, revenue, leases (SLB), receivables, hedging, going concern",External auditor
+ISA,Statutory audit (ISA),"Finance, reporting & governance",Mandatory,Independent audit of the financial statements,External auditor
+COSO-IC,COSO Internal Control (2013),"Finance, reporting & governance",Reference – recommended,"Controls over financial reporting: close, order-to-cash, payments",External auditor / board audit committee
+COSO-ERM,COSO ERM (2017),"Finance, reporting & governance",Reference,Risk linked to strategy and performance; stress tests,Board
+FINPOL,Finance policy and loan agreements (covenants),"Finance, reporting & governance",Internal policy / agreement,"Leverage, liquidity, hedging, financing limits","Board, banks (compliance certificates)"
+TAX,Tax policy and OECD transfer pricing guidelines,"Finance, reporting & governance",Mandatory / internal policy,"Cash taxes across Norway, UK, Chile and other jurisdictions","External auditor, tax authorities"
+ESG-FIN,"Green financing (LMA Green Loan Principles, Poseidon Principles where relevant)","Finance, reporting & governance",Reference,Access to and price of green and sustainability-linked financing,Banks
+VSME,Sustainability reporting (VSME / CSRD),"Finance, reporting & governance",In use (VSME 2025),"Emissions, people and governance data for reporting",Board / assurance provider
+INV,"Investment gates and post-investment review (SBD-P07, CEO-P03, FIN-P08)",Trident internal,Internal process,"Approval criteria, IRR/yield, follow-up after 12 and 36 months",Board
+M&A,"M&A process and post-deal review (SBD-P08, LEG-P05, CEO-P04)",Trident internal,Internal process,"Deal criteria, due diligence, integration and synergy follow-up",Board
+DEAL,"Rate mandate and deal review (COM-P03, SBD-P05)",Trident internal,Internal process,"Rate corridor, terms and signing gate for renewals",CEO / CS&BDO

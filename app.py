@@ -2736,6 +2736,84 @@ def render_iso_view(std):
             st.rerun()
 
 
+FRAMEWORK_TYPE_STYLE = {
+    "ISO – management system": ("#00222a", "#ffffff", ""),
+    "ISO – guideline": ("#bcd9ff", "#00222a", ""),
+    "Maritime rules": ("#00839B", "#ffffff", ""),
+    "Finance, reporting & governance": ("#e2ded6", "#00222a", ""),
+    "Trident internal": ("#ffffff", "#00222a", "border:1px dashed #00222a;"),
+}
+ISO_FULL_LONGTERM = set("3.1.2 3.1.4 3.1.7 3.3.3 3.3.5 3.3.9 3.3.10 3.3.11 3.3.12 3.4.2 3.1.6 3.3.6 3.5.4".split())
+ISO_PART_LONGTERM = set("3.1.1 3.1.3 3.1.5 3.2.1 3.2.2 3.2.3 3.2.4 3.3.1 3.3.2 3.3.4 3.3.7 3.3.8 3.5.1 3.5.2 3.5.3".split())
+
+
+def render_standards_map():
+    from html import escape as _e
+    fw_path, map_path = DATA_DIR / "frameworks.csv", DATA_DIR / "driver_frameworks.csv"
+    fw = safe_read_csv(fw_path, ["Code", "Standard or framework", "Type", "Status for Trident", "What it covers for Trident", "Evidence / who confirms"]).fillna("")
+    dm = safe_read_csv(map_path, ["Level 3 ref", "Frameworks"]).fillna("")
+    st.markdown("**Standards & frameworks map – how every value driver is followed up**")
+    st.write("Trident follows two ISO standards in its management system today: **ISO 9001 and ISO 14001**. The ISM Code, MLC, class and flag rules, "
+             "accounting and audit rules are mandatory. The map also shows ISO standards Trident could adopt over time (e.g. ISO 45001 and ISO 55001) "
+             "and the finance and governance frameworks that follow up the drivers ISO does not cover. **Being on the map is not a commitment to "
+             "certification or audit** – it shows good practice and possible migration paths.")
+    catalog = level3_driver_catalog()
+    n = len(catalog)
+    c = st.columns(4)
+    c[0].metric("ISO standards followed today", "2", help="ISO 9001 and ISO 14001")
+    c[1].metric("Covered by ISO (long term)", f"{len([d for d in catalog if d['reference'] in ISO_FULL_LONGTERM])} of {n}")
+    c[2].metric("Partly covered by ISO", f"{len([d for d in catalog if d['reference'] in ISO_PART_LONGTERM])} of {n}")
+    c[3].metric("Finance & governance only", f"{len([d for d in catalog if d['reference'] not in ISO_FULL_LONGTERM | ISO_PART_LONGTERM])} of {n}")
+    types = dict(zip(fw["Code"], fw["Type"]))
+    names = dict(zip(fw["Code"], fw["Standard or framework"]))
+    dmap = {r["Level 3 ref"]: split_refs(r["Frameworks"]) for _, r in dm.iterrows()}
+    opts = ["All frameworks"] + [f'{r["Code"]} · {r["Standard or framework"]}' for _, r in fw.iterrows()]
+    pick = st.selectbox("Highlight the drivers followed up by", opts, key="fw_pick")
+    sel = None if pick == opts[0] else pick.split(" · ")[0]
+
+    def chip(code):
+        bg, ink, extra = FRAMEWORK_TYPE_STYLE.get(types.get(code, ""), ("#eef4f6", "#00222a", ""))
+        ring = "box-shadow:0 0 0 2px #caff74;" if sel == code else ""
+        lab = code if not code[:1].isdigit() else f"ISO {code}"
+        return (f'<span title="{_e(names.get(code, code))}" style="background:{bg};color:{ink};{extra}{ring}border-radius:6px;'
+                f'padding:1px 6px;font-size:.68rem;font-weight:700;margin:2px 3px 0 0;display:inline-block">{_e(lab)}</span>')
+
+    cols = st.columns(len(VALUE_HIERARCHY_GROUPS))
+    for col, (pillar_label, drivers) in zip(cols, VALUE_HIERARCHY_GROUPS):
+        html = (f'<div style="background:#00222a;color:#fff;border-radius:10px;padding:8px 10px;font-weight:700;font-size:.82rem;'
+                f'margin-bottom:6px">{pillar_label}</div>')
+        for ref, name in drivers:
+            if ref == "divider":
+                continue
+            bar = "#00222a" if ref in ISO_FULL_LONGTERM else ("#bcd9ff" if ref in ISO_PART_LONGTERM else "#e2ded6")
+            codes = dmap.get(ref, [])
+            dim = "opacity:.35;" if sel and sel not in codes else ""
+            html += (f'<div style="{dim}background:#fff;border:1px solid #cbcac4;border-left:7px solid {bar};border-radius:8px;'
+                     f'padding:6px 8px;margin-bottom:6px"><div style="font-size:.76rem;font-weight:700;color:#00222a">{_e(ref)} {_e(name)}</div>'
+                     f'<div>{"".join(chip(x) for x in codes)}</div></div>')
+        col.markdown(html, unsafe_allow_html=True)
+    leg = ('<div style="font-size:.76rem;color:#255a64;margin:6px 0 14px 0">Left edge: '
+           '<b style="color:#00222a">■</b> covered by ISO · <b style="color:#86b3e8">■</b> partly covered by ISO · '
+           '<b style="color:#bdb8ad">■</b> followed up by finance and governance frameworks only. &nbsp; Labels: ')
+    for typ in FRAMEWORK_TYPE_STYLE:
+        bg, ink, extra = FRAMEWORK_TYPE_STYLE[typ]
+        leg += f'<span style="background:{bg};color:{ink};{extra}border-radius:6px;padding:1px 6px;font-weight:700;margin-right:6px">{_e(typ)}</span>'
+    st.markdown(leg + "</div>", unsafe_allow_html=True)
+    st.markdown("##### Register of standards and frameworks")
+    st.caption("Status is Trident's own position – edit it here (master: CS&BDO). Hover a label in the map for the full name.")
+    input_zone_banner("Standards register — editable")
+    ed = st.data_editor(fw, hide_index=True, use_container_width=True, num_rows="dynamic", key="fw_register",
+                        column_config={"Type": st.column_config.SelectboxColumn(options=list(FRAMEWORK_TYPE_STYLE)),
+                                       "What it covers for Trident": st.column_config.TextColumn(width="large")})
+    with st.expander("Edit which frameworks follow up each driver"):
+        ed2 = st.data_editor(dm, hide_index=True, use_container_width=True, key="fw_map_editor", height=420)
+    if st.button("Save register and map", type="primary", key="fw_save"):
+        ed.fillna("").to_csv(fw_path, index=False)
+        ed2.fillna("").to_csv(map_path, index=False)
+        st.success("Saved.")
+        st.rerun()
+
+
 def render_imers_memo():
     exp = DATA_DIR / EXPORTS_DIR_NAME
     docx_p, pdf_p = exp / "IMERS_ISO_notat.docx", exp / "IMERS_ISO_notat.pdf"
@@ -2751,9 +2829,10 @@ def render_imers_memo():
     figs = [("notat_fig/fig1.png", "Figur 1 · Én eier – mange koblinger",
              "Verdidrivere, prosesser og risikoer er koblet på kryss: en prosess støtter ofte flere drivere, og en risiko håndteres ofte av flere prosesser. "
              "Hvert element har likevel én eier, og hver risiko én primær driver som avgjør hvem som vurderer den."),
-            ("notat_fig/fig2.png", "Figur 2 · ISO-dekning av de 35 verdidriverne",
-             "Dekket (8): ISO stiller krav til hvordan driveren leveres. Delvis (12): ISO dekker prosessdisiplinen, ikke pris, vilkår eller avkastning. "
-             "Ikke dekket (15): kapital, finansiering, M&A og kontantstrøm styres med andre rammeverk (notatets kapittel 7).")]
+            ("notat_fig/fig2.png", "Figur 2 · Standarder og rammeverk per verdidriver",
+             "Trident følger ISO 9001 og ISO 14001 i dag. Kartet viser i tillegg langsiktige ISO-tilpasninger (bl.a. ISO 45001 og 55001) og finans- og "
+             "styringsrammeverkene som følger opp resten – uten forpliktelse til sertifisering. Med tilpasningene dekker ISO 13 av 36 drivere fullt og 15 delvis; "
+             "8 rene finansdrivere følges opp gjennom regnskap, revisjon, intern kontroll og finanspolicy.")]
     for rel, title, text_ in figs:
         pth = exp / rel
         if pth.exists():
@@ -2772,9 +2851,11 @@ def render_imers_memo():
 
 def render_about_imers():
     st.subheader("IMS + ERM + our value tree = IMERS")
-    t_eq, t_memo, t_31k, t_map, t_iso, t_abbr, t_deck = st.tabs(["What IMERS is", "Notat: IMERS og ISO", "ISO 31000", "IV-B · Risk process map", "Risk, ISO & UniSea", "Abbreviations", "Presentation"])
+    t_eq, t_memo, t_std, t_31k, t_map, t_iso, t_abbr, t_deck = st.tabs(["What IMERS is", "Notat: IMERS og ISO", "Standards map", "ISO 31000", "IV-B · Risk process map", "Risk, ISO & UniSea", "Abbreviations", "Presentation"])
     with t_memo:
         render_imers_memo()
+    with t_std:
+        render_standards_map()
     with t_31k:
         render_iso31000()
     with t_iso:

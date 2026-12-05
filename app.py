@@ -2506,7 +2506,16 @@ ISO_CLAUSES = {
                   "Stakeholder engagement", "Leadership", "Data and decisions", "Risk governance", "Social responsibility",
                   "Viability and performance over time"]],
     "ISO 10014": [(x, "Quality management principle") for x in ["Customer focus", "Leadership", "Engagement of people", "Process approach",
-                  "Improvement", "Evidence-based decision making", "Relationship management"]]
+                  "Improvement", "Evidence-based decision making", "Relationship management"]],
+    "ISO 14001": [("4", "Context of the organization"), ("5", "Leadership"), ("6.1.2", "Environmental aspects"), ("6.1.3", "Compliance obligations"),
+                  ("6.2", "Environmental objectives"), ("7.2", "Competence"), ("7.5", "Documented information"), ("8.1", "Operational planning and control"),
+                  ("8.2", "Emergency preparedness and response"), ("9.1", "Monitoring and measurement"), ("9.1.2", "Evaluation of compliance"),
+                  ("9.2", "Internal audit"), ("9.3", "Management review"), ("10.2", "Nonconformity and corrective action"), ("10.3", "Continual improvement")],
+    "ISO 45001": [("4", "Context of the organization"), ("5.1", "Leadership and commitment"), ("5.4", "Consultation and participation of workers"),
+                  ("6.1.2", "Hazard identification and assessment of risks"), ("6.2", "OH&S objectives"), ("7.2", "Competence"),
+                  ("8.1", "Operational planning and control"), ("8.1.2", "Eliminating hazards and reducing risks (hierarchy of controls)"),
+                  ("8.1.4", "Procurement, contractors and temps"), ("8.2", "Emergency preparedness and response"), ("9.1", "Monitoring and measurement"),
+                  ("9.2", "Internal audit"), ("9.3", "Management review"), ("10.2", "Incident, nonconformity and corrective action")]
 }
 
 
@@ -2834,20 +2843,24 @@ def render_standards_map():
 
 def render_imers_memo():
     exp = DATA_DIR / EXPORTS_DIR_NAME
-    docx_p, pdf_p = exp / "IMERS_ISO_notat.docx", exp / "IMERS_ISO_notat.pdf"
-    st.markdown("**Notat: IMERS – verdimaksimering og kobling til ISO 9001, 14001, 45001 og 45003**")
-    st.caption("Til konsernledelsen · fra CS&BDO · utkast til diskusjon, desember 2026 · internt")
-    c1, c2, _ = st.columns([1, 1, 2])
+    docx_p, pdf_p = exp / "IMERS_oversikt_notat.docx", exp / "IMERS_oversikt_notat.pdf"
+    det_docx = exp / "IMERS_ISO_notat_detaljert.docx"
+    st.markdown("**Notat: IMERS – én verdimodell, mange styringsperspektiver**")
+    st.caption("Oversikt over verditreet, Operating Agenda, ISO og ERM – og hvordan verdidriverne følges opp · til konsernledelsen · fra CS&BDO · utkast, desember 2026 · internt")
+    c1, c2, c3 = st.columns([1, 1, 2])
+    if det_docx.exists():
+        c3.download_button("Bakgrunnsnotat, detaljert (Word)", det_docx.read_bytes(), file_name="IMERS_bakgrunnsnotat_detaljert.docx",
+                           mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document", key="dl_memo_det")
     if docx_p.exists():
-        c1.download_button("Last ned notatet (Word)", docx_p.read_bytes(), file_name="IMERS_verdimaksimering_og_ISO_notat.docx",
+        c1.download_button("Last ned notatet (Word)", docx_p.read_bytes(), file_name="IMERS_oversikt_notat.docx",
                            mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document", key="dl_memo_docx")
     if pdf_p.exists():
-        c2.download_button("Last ned notatet (PDF)", pdf_p.read_bytes(), file_name="IMERS_verdimaksimering_og_ISO_notat.pdf",
+        c2.download_button("Last ned notatet (PDF)", pdf_p.read_bytes(), file_name="IMERS_oversikt_notat.pdf",
                            mime="application/pdf", key="dl_memo_pdf")
     figs = [("notat_fig/fig1.png", "Figur 1 · Én eier – mange koblinger",
              "Verdidrivere, prosesser og risikoer er koblet på kryss: en prosess støtter ofte flere drivere, og en risiko håndteres ofte av flere prosesser. "
              "Hvert element har likevel én eier, og hver risiko én primær driver som avgjør hvem som vurderer den."),
-            ("notat_fig/fig2.png", "Figur 2 · Standarder og rammeverk per verdidriver",
+            ("notat_fig/fig2.png", "Figur 2 · Institutter per verdidriver",
              "Trident følger ISO 9001 og ISO 14001 i dag. Kartet viser i tillegg langsiktige ISO-tilpasninger (bl.a. ISO 45001 og 55001) og finans- og "
              "styringsrammeverkene som følger opp resten – uten forpliktelse til sertifisering. Med tilpasningene dekker ISO 13 av 36 drivere fullt og 15 delvis; "
              "8 rene finansdrivere følges opp gjennom regnskap, revisjon, intern kontroll og finanspolicy.")]
@@ -2857,7 +2870,7 @@ def render_imers_memo():
             st.markdown(f"##### {title}")
             st.caption(text_)
             st.image(str(pth), use_container_width=True)
-    pages = sorted((exp / "notat_pages").glob("page-*.jpg"))
+    pages = sorted((exp / "memo_pages").glob("page-*.jpg"))
     if pages:
         st.markdown("##### Les notatet")
         n = st.slider("Side", 1, len(pages), 1, key="memo_page_no")

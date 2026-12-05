@@ -9,13 +9,14 @@ ISO 9001,II,Q1.2,Q1,Planned and controlled operations,8.1; 8.5,,Vessel Operation
 ISO 9001,III,Q1.2.1,Q1.2,Customer jobs executed to specification,8.5.1; 8.6,% jobs without deviation or customer claim,Vessel Operations,3.1.4,OPS-P02; OPS-P07,Draft
 ISO 9001,III,Q1.2.2,Q1.2,High availability and low off-hire,8.5.1; 7.1.3,Off-hire %; technical downtime hours,Vessel Operations,3.1.2,OPS-P01; OPS-P04; OPS-P10,Draft
 ISO 9001,III,Q1.2.3,Q1.2,Fish welfare in every operation (the customer's fish is customer property),8.5.1; 8.5.3,Fish-welfare incidents per 100 jobs,HSEQ,3.3.10; 3.3.3,HSQ-P06; OPS-P02,Draft
+ISO 9001,III,Q1.2.4,Q1.2,"Every vessel manned with qualified, rested crew on every shift",7.1.2; 8.5.1,Manning fill rate %; inexperienced crew per shift; temp days; short-notice crew changes; sickness absence %; turnover %,HR,3.1.7; 3.1.2,HR-P09; HR-P01; HR-P05; OPS-P08,Draft
 ISO 9001,II,Q1.3,Q1,"Right people, vessels and systems",7.1; 7.2; 7.3; 7.5,,HR,,,Draft
-ISO 9001,III,Q1.3.1,Q1.3,Competent and stable crew,7.1.2; 7.1.4; 7.2,Competence-matrix coverage %; crew turnover %; sickness absence %,HR,3.3.9,HR-P01; HR-P02; HR-P04; HR-P06,Draft
+ISO 9001,III,Q1.3.1,Q1.3,Competent and stable crew,7.1.2; 7.1.4; 7.2,Competence-matrix coverage %; crew turnover %; sickness absence %,HR,3.3.9; 3.1.7,HR-P01; HR-P02; HR-P04; HR-P06,Draft
 ISO 9001,III,Q1.3.2,Q1.3,Vessels and equipment fit for purpose,7.1.3; 7.1.5,PMS jobs on time %; open class remarks,Vessel Operations,3.3.5; 3.4.2,OPS-P10; OPS-P03,Draft
 ISO 9001,III,Q1.3.3,Q1.3,"Controlled documents, systems and data",7.1.6; 7.5,% procedures reviewed on time; system uptime,Administration & ICT,3.3.12; 3.3.7,ADM-P02; ADM-P03; ADM-P05,Draft
 ISO 9001,III,Q1.3.4,Q1.3,"Every crew member knows what quality, ethical behaviour and safe work mean on their vessel",7.3; 7.1.4,% new crew with digital onboarding before first trip; % crew who have confirmed the code of conduct; survey score 'I know what is expected of me',HR,3.3.9; 3.1.4,HR-P03; HR-P04; LEG-P10,Draft
 ISO 9001,II,Q1.4,Q1,Reliable suppliers and yards,8.4,,Vessel Operations,,,Draft
-ISO 9001,III,Q1.4.1,Q1.4,Supplier and yard performance evaluated,8.4.1; 8.4.2; 8.4.3,% critical suppliers evaluated yearly; on-time delivery %,Vessel Operations,3.1.5; 3.4.2; 3.2.1; 3.1.2,OPS-P09; OPS-P03; OPS-P06; LEG-P06,Draft
+ISO 9001,III,Q1.4.1,Q1.4,"Supplier, yard and staffing-agency performance evaluated",8.4.1; 8.4.2; 8.4.3,% critical suppliers evaluated yearly; on-time delivery %,Vessel Operations,3.1.5; 3.4.2; 3.2.1; 3.1.2,OPS-P09; OPS-P03; OPS-P06; HR-P02; LEG-P06,Draft
 ISO 9001,I,Q2,Q0,Satisfied customers,9.1.2,,Commercial,,,Draft
 ISO 9001,II,Q2.1,Q2,Customer dialogue and long-term relationships,8.2.1; 9.1.2,,Commercial,,,Draft
 ISO 9001,III,Q2.1.1,Q2.1,Customer satisfaction measured and followed up,9.1.2,Satisfaction score per customer; response rate,Commercial,3.3.3,COM-P05; COM-P01,Draft

@@ -122,7 +122,7 @@ DEPARTMENT_CODES = [
 ABBREVIATIONS = [
     ("AIP-01–03", "AIP's three value drivers – EBITDA, multiple and cash (Level I levers 1.1–1.3)"),
     ("PIL-01–05", "PIL = pillar: the five Level II value pillars 2.1–2.5. A fixed ID, so risks and processes stay tagged even if a pillar is renamed"),
-    ("3.x.y", "A Level III value driver: Level III · pillar x · driver y (35 in total)"),
+    ("3.x.y", "A Level III value driver: Level III · pillar x · driver y (35 agreed + 3.1.7 proposed)"),
     ("TRI-R009 · SBD-P04", "Risk ID: TRI (Trident) + R + number — risks belong to Trident, not to a department. Process ID: department code + P + number, e.g. Strategy & BD process no. 04"),
     ("EBITDA", "Earnings before interest, taxes, depreciation and amortisation"),
     ("EV", "Enterprise value"), ("NIBD", "Net interest-bearing debt"),
@@ -155,6 +155,7 @@ DRIVER_OWNERSHIP_SEED = [
     ("3.1.4", _OPS, [_TEC, _HR]),
     ("3.1.5", _OPS, [_HR, _ADM, _TEC]),
     ("3.1.6", _SBD, [_TEC, _OPS, _FIN, _COM]),
+    ("3.1.7", _HR, [_OPS, _TEC]),
     ("3.2.1", _SBD, [_FIN, _TEC, _COM]),
     ("3.2.2", _SBD, [_FIN, _TEC, _LEG]),
     ("3.2.3", _SBD, [_FIN, _LEG, _HR]),
@@ -234,6 +235,7 @@ VALUE_HIERARCHY_GROUPS = [
         ("3.1.3", "Improved commercial terms"), ("3.1.4", "Existing-fleet operating performance"),
         ("3.1.5", "Vessel and crewing cost efficiency"),
         ("3.1.6", "Value-accretive reconstruction of owned vessels"),
+        ("3.1.7", "Crew availability and stability (proposed)"),
     ]),
     ("2.2 · PIL-02<br>Investment EBITDA Growth", [
         ("3.2.1", "Value-accretive newbuilds"),
@@ -579,7 +581,7 @@ def migrate_existing_data():
         })
         processes = pd.concat([processes, pd.DataFrame([p13])], ignore_index=True)
     all_level_3 = "; ".join([
-        "3.1.1", "3.1.2", "3.1.3", "3.1.4", "3.1.5", "3.1.6",
+        "3.1.1", "3.1.2", "3.1.3", "3.1.4", "3.1.5", "3.1.6", "3.1.7",
         "3.2.1", "3.2.2", "3.2.3", "3.2.4",
         "3.3.1", "3.3.2", "3.3.3", "3.3.4", "3.3.5", "3.3.6", "3.3.7", "3.3.8",
         "3.3.9", "3.3.10", "3.3.11", "3.3.12",
@@ -1722,6 +1724,7 @@ STAKEHOLDER_SEED = [
     ("3.1.4", [_CU, _FW, _CL, _EM], "Well-run vessels: fewer incidents, lower fuel use and better fish handling."),
     ("3.1.5", [_OW, _EM, _CL, _YS], "Efficiency through planning, procurement, fuel management and lower sick leave, never by cutting safe manning."),
     ("3.1.6", [_CL, _FW, _CU, _YS, _EM], "Reconstruction extends vessel life and adds modern fish-handling, safety and energy-saving technology."),
+    ("3.1.7", [_EM, _CU, _FW, _OW], "Healthy, stable and experienced crews deliver safe operations for customers and fish – and keep vessels in service."),
     ("3.2.1", [_CL, _FW, _CU, _EM, _YS], "Newbuilds bring hybrid and lower-emission vessels, gentler fish handling and work for yards."),
     ("3.2.2", [_CU, _OW, _BK], "Sale-leasebacks free customers' capital for their core business; acquired vessels are brought up to Trident standards."),
     ("3.2.3", [_OW, _CU, _EM], "Consolidation gives customers one accountable operator and employees wider career paths."),
@@ -2298,7 +2301,7 @@ def render_imers_equation():
         ("Value tree", "WHY WE DO IT", "A map of how Trident creates value: our goal broken down step by step to each department's work.", [
             ("Shareholder value · Level 0", "Our overall goal: equity value ≈ EBITDA × multiple − net debt."),
             ("Levers · pillars · Levels 1–2", "3 levers (EBITDA, multiple, cash) and 5 pillars where value is made."),
-            ("Value driver · Level III", "35 concrete ways we create value, e.g. 3.1.1 Rate uplift on existing vessels."),
+            ("Value driver · Level III", "35 concrete ways we create value (+ 3.1.7 proposed), e.g. 3.1.1 Rate uplift on existing vessels."),
             ("Accountable executive", "The one executive who owns a value driver; others may contribute.")]),
     ]
     from html import escape as _e
@@ -2948,7 +2951,7 @@ def render_value_coverage():
     st.dataframe(by_pillar, hide_index=True, use_container_width=True)
     explain = [
         ("Pillar", "The five value pillars, PIL-01 to PIL-05 (Level II)."),
-        ("Drivers", "How many Level III value drivers sit under the pillar – 35 in total."),
+        ("Drivers", "How many Level III value drivers sit under the pillar – 35 agreed plus 3.1.7 proposed."),
         ("Covered", "Drivers with all three in place: an owner, a process and a risk."),
         ("Risks", "Risk links: a risk tagged to two drivers counts twice. What protects the value."),
         ("Processes", "ISO process links: one process can serve many drivers. What delivers the value."),

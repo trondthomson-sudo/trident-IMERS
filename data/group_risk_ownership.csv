@@ -7,7 +7,7 @@ TRI-R033,Strategy & Business Development,Primary owner,45,Lead mitigation design
 TRI-R033,Finance,Contributor,5,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R033,Commercial,Contributor,5,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R033,Vessel Operations,Contributor,5,Contribute controls/actions in this unit,Seeded from Affected units - validate
-TRI-R033,Technical & HSEQ,Contributor,5,Contribute controls/actions in this unit,Seeded from Affected units - validate
+TRI-R033,HSEQ,Contributor,5,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R033,Crewing,Contributor,5,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R033,Onshore Employees & Organization,Contributor,5,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R033,Administration,Contributor,5,Contribute controls/actions in this unit,Seeded from Affected units - validate
@@ -18,7 +18,7 @@ TRI-R033,Shetland Operations,Contributor,5,Contribute controls/actions in this u
 TRI-R018,Strategy & Business Development,Primary owner,56,Lead mitigation design and follow-up,Seeded from Strategy inventory - validate
 TRI-R018,Finance,Contributor,11,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R018,Commercial,Contributor,11,Contribute controls/actions in this unit,Seeded from Affected units - validate
-TRI-R018,Technical & HSEQ,Contributor,11,Contribute controls/actions in this unit,Seeded from Affected units - validate
+TRI-R018,HSEQ,Contributor,11,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R018,Vessel Operations,Contributor,11,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R020,Strategy & Business Development,Primary owner,56,Lead mitigation design and follow-up,Seeded from Strategy inventory - validate
 TRI-R020,Finance,Contributor,11,Contribute controls/actions in this unit,Seeded from Affected units - validate
@@ -29,7 +29,7 @@ TRI-R016,Strategy & Business Development,Primary owner,45,Lead mitigation design
 TRI-R016,Finance,Contributor,5,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R016,Commercial,Contributor,5,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R016,Vessel Operations,Contributor,5,Contribute controls/actions in this unit,Seeded from Affected units - validate
-TRI-R016,Technical & HSEQ,Contributor,5,Contribute controls/actions in this unit,Seeded from Affected units - validate
+TRI-R016,HSEQ,Contributor,5,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R016,Crewing,Contributor,5,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R016,Onshore Employees & Organization,Contributor,5,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R016,Administration,Contributor,5,Contribute controls/actions in this unit,Seeded from Affected units - validate
@@ -56,18 +56,18 @@ TRI-R003,Commercial,Contributor,11,Contribute controls/actions in this unit,Seed
 TRI-R003,Finance,Contributor,11,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R011,Strategy & Business Development,Primary owner,56,Lead mitigation design and follow-up,Seeded from Strategy inventory - validate
 TRI-R011,Finance,Contributor,22,Contribute controls/actions in this unit,Seeded from Affected units - validate
-TRI-R011,Technical & HSEQ,Contributor,22,Contribute controls/actions in this unit,Seeded from Affected units - validate
+TRI-R011,HSEQ,Contributor,22,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R012,Strategy & Business Development,Primary owner,56,Lead mitigation design and follow-up,Seeded from Strategy inventory - validate
-TRI-R012,Technical & HSEQ,Contributor,22,Contribute controls/actions in this unit,Seeded from Affected units - validate
+TRI-R012,HSEQ,Contributor,22,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R012,Finance,Contributor,22,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R008,Strategy & Business Development,Primary owner,56,Lead mitigation design and follow-up,Seeded from Strategy inventory - validate
-TRI-R008,Technical & HSEQ,Contributor,22,Contribute controls/actions in this unit,Seeded from Affected units - validate
+TRI-R008,HSEQ,Contributor,22,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R008,Finance,Contributor,22,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R017,Strategy & Business Development,Primary owner,45,Lead mitigation design and follow-up,Seeded from Strategy inventory - validate
 TRI-R017,Finance,Contributor,5,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R017,Commercial,Contributor,5,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R017,Vessel Operations,Contributor,5,Contribute controls/actions in this unit,Seeded from Affected units - validate
-TRI-R017,Technical & HSEQ,Contributor,5,Contribute controls/actions in this unit,Seeded from Affected units - validate
+TRI-R017,HSEQ,Contributor,5,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R017,Crewing,Contributor,5,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R017,Onshore Employees & Organization,Contributor,5,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R017,Administration,Contributor,5,Contribute controls/actions in this unit,Seeded from Affected units - validate
@@ -79,7 +79,7 @@ TRI-R014,Strategy & Business Development,Primary owner,55,Lead mitigation design
 TRI-R014,Commercial,Contributor,45,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R019,Strategy & Business Development,Primary owner,56,Lead mitigation design and follow-up,Seeded from Strategy inventory - validate
 TRI-R019,Finance,Contributor,22,Contribute controls/actions in this unit,Seeded from Affected units - validate
-TRI-R019,Technical & HSEQ,Contributor,22,Contribute controls/actions in this unit,Seeded from Affected units - validate
+TRI-R019,HSEQ,Contributor,22,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R013,Strategy & Business Development,Primary owner,56,Lead mitigation design and follow-up,Seeded from Strategy inventory - validate
 TRI-R013,Commercial,Contributor,22,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R013,Finance,Contributor,22,Contribute controls/actions in this unit,Seeded from Affected units - validate
@@ -90,16 +90,16 @@ TRI-R022,Strategy & Business Development,Primary owner,56,Lead mitigation design
 TRI-R022,Commercial,Contributor,22,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R022,Finance,Contributor,22,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R028,Strategy & Business Development,Primary owner,56,Lead mitigation design and follow-up,Seeded from Strategy inventory - validate
-TRI-R028,Technical & HSEQ,Contributor,22,Contribute controls/actions in this unit,Seeded from Affected units - validate
+TRI-R028,HSEQ,Contributor,22,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R028,Vessel Operations,Contributor,22,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R031,Strategy & Business Development,Primary owner,56,Lead mitigation design and follow-up,Seeded from Strategy inventory - validate
-TRI-R031,Technical & HSEQ,Contributor,22,Contribute controls/actions in this unit,Seeded from Affected units - validate
+TRI-R031,HSEQ,Contributor,22,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R031,Finance,Contributor,22,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R034,Strategy & Business Development,Primary owner,45,Lead mitigation design and follow-up,Seeded from Strategy inventory - validate
 TRI-R034,Finance,Contributor,5,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R034,Commercial,Contributor,5,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R034,Vessel Operations,Contributor,5,Contribute controls/actions in this unit,Seeded from Affected units - validate
-TRI-R034,Technical & HSEQ,Contributor,5,Contribute controls/actions in this unit,Seeded from Affected units - validate
+TRI-R034,HSEQ,Contributor,5,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R034,Crewing,Contributor,5,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R034,Onshore Employees & Organization,Contributor,5,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R034,Administration,Contributor,5,Contribute controls/actions in this unit,Seeded from Affected units - validate
@@ -110,17 +110,17 @@ TRI-R034,Shetland Operations,Contributor,5,Contribute controls/actions in this u
 TRI-R035,Strategy & Business Development,Primary owner,55,Lead mitigation design and follow-up,Seeded from Strategy inventory - validate
 TRI-R035,Onshore Employees & Organization,Contributor,45,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R029,Strategy & Business Development,Primary owner,56,Lead mitigation design and follow-up,Seeded from Strategy inventory - validate
-TRI-R029,Technical & HSEQ,Contributor,22,Contribute controls/actions in this unit,Seeded from Affected units - validate
+TRI-R029,HSEQ,Contributor,22,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R029,Commercial,Contributor,22,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R004,Strategy & Business Development,Primary owner,55,Lead mitigation design and follow-up,Seeded from Strategy inventory - validate
 TRI-R004,Commercial,Contributor,15,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R004,Vessel Operations,Contributor,15,Contribute controls/actions in this unit,Seeded from Affected units - validate
-TRI-R004,Technical & HSEQ,Contributor,15,Contribute controls/actions in this unit,Seeded from Affected units - validate
+TRI-R004,HSEQ,Contributor,15,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R042,Finance,Primary owner,56,Lead mitigation design and follow-up,Primary ownership moved from Strategy & BD (scope retag) - validate
 TRI-R042,Commercial,Contributor,22,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R042,Administration,Contributor,22,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R030,Finance,Primary owner,56,Lead mitigation design and follow-up,Seeded from Strategy inventory - validate
-TRI-R030,Technical & HSEQ,Contributor,22,Contribute controls/actions in this unit,Seeded from Affected units - validate
+TRI-R030,HSEQ,Contributor,22,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R030,Vessel Operations,Contributor,22,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R044,Finance,Primary owner,100,Lead mitigation design and follow-up,Primary ownership moved from Strategy & BD (scope retag) - validate
 TRI-R045,Finance,Primary owner,55,Lead mitigation design and follow-up,Primary ownership moved from Strategy & BD (scope retag) - validate
@@ -138,14 +138,14 @@ TRI-R049,Strategy & Business Development,Contributor,45,Contribute controls/acti
 TRI-R052,Finance,Primary owner,100,Lead mitigation design and follow-up,Seeded from Strategy inventory - validate
 TRI-R051,Strategy & Business Development,Primary owner,56,Lead mitigation design and follow-up,Seeded from Strategy inventory - validate
 TRI-R051,Finance,Contributor,22,Contribute controls/actions in this unit,Seeded from Affected units - validate
-TRI-R051,Technical & HSEQ,Contributor,22,Contribute controls/actions in this unit,Seeded from Affected units - validate
+TRI-R051,HSEQ,Contributor,22,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R053,Finance,Primary owner,55,Lead mitigation design and follow-up,Seeded from Strategy inventory - validate
 TRI-R053,Strategy & Business Development,Contributor,45,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R050,Finance,Primary owner,55,Lead mitigation design and follow-up,Seeded from Strategy inventory - validate
 TRI-R050,Strategy & Business Development,Contributor,45,Contribute controls/actions in this unit,Seeded from Affected units - validate
 TRI-R007,Strategy & Business Development,Contributor,56,Contribute controls/actions in this unit,Seeded with library fill - validate
 TRI-R007,Vessel Operations,Primary owner,22,Lead mitigation design and follow-up,Primary ownership moved from Strategy & BD (scope retag) - validate
-TRI-R007,Technical & HSEQ,Contributor,22,Contribute controls/actions in this unit,Seeded with library fill - validate
+TRI-R007,HSEQ,Contributor,22,Contribute controls/actions in this unit,Seeded with library fill - validate
 TRI-R024,Strategy & Business Development,Primary owner,55,Lead mitigation design and follow-up,Seeded with library fill - validate
 TRI-R024,Commercial,Contributor,45,Contribute controls/actions in this unit,Seeded with library fill - validate
 TRI-R027,Strategy & Business Development,Contributor,55,Contribute controls/actions in this unit,Seeded with library fill - validate

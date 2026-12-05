@@ -20,7 +20,7 @@ UNITS = [
     ("Finance", "Øyvind Folland", "CFO"),
     ("Commercial", "Joar Gjerde", "Chief Commercial Officer"),
     ("Vessel Operations", "Kjetil Opshaug", "Chief Operating Officer"),
-    ("Technical & HSEQ", "Raymond Kaspersen", "Chief HSEQ"),
+    ("HSEQ", "Raymond Kaspersen", "Chief HSEQ"),
     ("Crewing", "Hanne Beate Melby", "Chief HR"),
     ("Onshore Employees & Organization", "Hanne Beate Melby", "Chief HR"),
     ("Administration", "Ida Juul-Jørgensen", "Chief Administration Officer"),
@@ -35,7 +35,7 @@ REGISTER_KEYS = {
     "Finance": "finance",
     "Commercial": "commercial",
     "Vessel Operations": "vessel_operations",
-    "Technical & HSEQ": "technical_hseq",
+    "HSEQ": "technical_hseq",
     "Crewing": "crewing",
     "Onshore Employees & Organization": "onshore_employees",
     "Administration": "administration",
@@ -54,7 +54,7 @@ FUNCTIONS = [
     ("Finance", "Øyvind Folland"),
     ("Commercial", "Joar Gjerde"),
     ("Vessel Operations", "Kjetil Opshaug"),
-    ("Technical & HSEQ", "Raymond Kaspersen"),
+    ("HSEQ", "Raymond Kaspersen"),
     ("HR", "Hanne Beate Melby"),
     ("Administration & ICT", "Ida Juul-Jørgensen"),
     ("Legal & Compliance", "Ove Paulsen"),
@@ -71,7 +71,7 @@ REGISTER_FUNCTION = {
     "Finance": "Finance",
     "Commercial": "Commercial",
     "Vessel Operations": "Vessel Operations",
-    "Technical & HSEQ": "Technical & HSEQ",
+    "HSEQ": "HSEQ",
     "Crewing": "HR",
     "Onshore Employees & Organization": "HR",
     "Administration": "Administration & ICT",
@@ -86,7 +86,7 @@ FOLDERS = [
     ("Finance", "Finance", ["Finance"]),
     ("Commercial", "Commercial", ["Commercial"]),
     ("Vessel Operations", "Vessel Operations", ["Vessel Operations", "Chile Operations", "Shetland Operations"]),
-    ("Technical & HSEQ", "Technical & HSEQ", ["Technical & HSEQ"]),
+    ("HSEQ", "HSEQ", ["HSEQ"]),
     ("HR", "HR", ["Crewing", "Onshore Employees & Organization"]),
     ("Admin & ICT", "Administration & ICT", ["Administration", "ICT"]),
     ("Legal & Compliance", "Legal & Compliance", ["Legal & Compliance"]),
@@ -102,7 +102,7 @@ IMERS_DECK_NAME = "IMERS_concept_management_group"
 # Short C-level titles used on the Level III tags.
 CLEVEL_TITLE = {
     "CEO": "CEO", "Strategy & Business Development": "CS&BDO", "Finance": "CFO", "Commercial": "CCO",
-    "Vessel Operations": "COO", "Technical & HSEQ": "CHSEQ", "HR": "CHR",
+    "Vessel Operations": "COO", "HSEQ": "CHSEQ", "HR": "CHR",
     "Administration & ICT": "CAO", "Legal & Compliance": "CLO",
 }
 # Suggested main delivering process per accountable driver (to be confirmed by each executive).
@@ -116,7 +116,7 @@ MAIN_PROCESS_SUGGESTION = {
 # Department codes for risk (R) and process (P) IDs. SBD is in use; the others are proposed.
 DEPARTMENT_CODES = [
     ("CEO", "CEO Office"), ("SBD", "Strategy & Business Development"), ("FIN", "Finance"), ("COM", "Commercial"),
-    ("OPS", "Vessel Operations"), ("HSQ", "Technical & HSEQ"), ("HR", "HR"), ("ADM", "Administration & ICT"),
+    ("OPS", "Vessel Operations"), ("HSQ", "HSEQ"), ("HR", "HR"), ("ADM", "Administration & ICT"),
     ("LEG", "Legal & Compliance"),
 ]
 ABBREVIATIONS = [
@@ -163,7 +163,7 @@ DRIVER_OWNERSHIP_SEED = [
     ("3.3.2", _COM, [_LEG, _SBD]),
     ("3.3.3", _COM, [_FIN, _LEG]),
     ("3.3.4", _FIN, [_COM, _OPS]),
-    ("3.3.5", _TEC, [_SBD, _OPS]),
+    ("3.3.5", _OPS, [_SBD, _TEC]),
     ("3.3.6", _SBD, [_TEC, _FIN]),
     ("3.3.7", _FIN, ["CEO", _ADM, _LEG]),
     ("3.3.8", "CEO", [_SBD, _HR, _ADM]),
@@ -207,7 +207,7 @@ UNIT_NAME_ALIASES = {
     "Finance": "Finance",
     "Commercial": "Commercial",
     "Vessel Operations": "Vessel Operations",
-    "Technical & HSEQ": "Technical & HSEQ",
+    "HSEQ": "HSEQ",
     "Crewing": "Crewing",
     "HR": "Onshore Employees & Organization",
     "Onshore Employees & Organization": "Onshore Employees & Organization",
@@ -409,7 +409,7 @@ def seed_data():
     seed(FILES["risks"], [
         ["TRI-R009", "Fleet & capacity", "Investment in fleet capacity that does not match future demand", "OBJ-02; OBJ-03", "PIL-01; PIL-02", "EBITDA; Multiple; Cash/NIBD", "3.1.2; 3.2.1; 3.1.6; 3.2.2", "SBD-P02; SBD-P04; SBD-P06; SBD-P07", "Uncertain forecasts of salmon production, customer demand and competitor capacity", "Trident commits capital to vessel segments or geographies with insufficient demand", "Low utilization, reduced returns and constrained financial flexibility", "Trond V. Thomson", "", "Finance; Commercial; Vessel Operations", "1–3 years", "Medium", 4, 5, 3, 4, 2, 3, "Outside appetite", "Increasing", "Treatment in progress", "Yes", "Illustrative – validate"],
         ["TRI-R033", "Strategy execution", "Strategic initiatives fail to translate into accountable execution", "OBJ-01; OBJ-04", "PIL-01; PIL-03", "EBITDA; Multiple", "3.3.7; 3.3.8; 3.1.1", "SBD-P01; SBD-P12", "Insufficient ownership, capacity, milestones or cross-functional alignment", "Material strategic initiatives are delayed or incompletely implemented", "Growth, integration and value-creation targets are not achieved", "Trond V. Thomson", "", "All units", "0–12 months", "Medium", 4, 4, 3, 3, 2, 2, "Approaching appetite", "Stable", "Treatment in progress", "Yes", "Illustrative – validate"],
-        ["TRI-R018", "New business models", "SFaaS expansion creates exposures outside established capabilities", "OBJ-03; OBJ-05", "PIL-02; PIL-03", "EBITDA; Multiple; Cash/NIBD", "3.2.4; 3.2.3; 3.3.8", "SBD-P03; SBD-P04; SBD-P07; SBD-P08", "Expansion from vessel services into aquaculture infrastructure", "The operating model, technology or commercial structure performs below plan", "Capital loss, operational liabilities and reputational harm", "Trond V. Thomson", "", "Finance; Commercial; Technical & HSEQ; Vessel Operations", ">3 years", "Slow", 3, 5, 3, 4, 2, 3, "Approaching appetite", "Stable", "Monitoring", "Yes", "Illustrative – validate"],
+        ["TRI-R018", "New business models", "SFaaS expansion creates exposures outside established capabilities", "OBJ-03; OBJ-05", "PIL-02; PIL-03", "EBITDA; Multiple; Cash/NIBD", "3.2.4; 3.2.3; 3.3.8", "SBD-P03; SBD-P04; SBD-P07; SBD-P08", "Expansion from vessel services into aquaculture infrastructure", "The operating model, technology or commercial structure performs below plan", "Capital loss, operational liabilities and reputational harm", "Trond V. Thomson", "", "Finance; Commercial; HSEQ; Vessel Operations", ">3 years", "Slow", 3, 5, 3, 4, 2, 3, "Approaching appetite", "Stable", "Monitoring", "Yes", "Illustrative – validate"],
         ["TRI-R020", "Data & assumptions", "Strategic decisions rely on incomplete or unreliable information", "OBJ-01; OBJ-02; OBJ-03", "PIL-01; PIL-02; PIL-03", "EBITDA; Multiple; Cash/NIBD", "3.1.1; 3.3.1; 3.3.7", "SBD-P01; SBD-P02; SBD-P04", "Group data and external intelligence are fragmented or inconsistent", "Management bases decisions on assumptions that are not sufficiently tested", "Misallocation of capital and delayed corrective decisions", "Trond V. Thomson", "", "Finance; Commercial; ICT; Vessel Operations", "0–12 months", "Fast", 4, 4, 3, 3, 2, 2, "Approaching appetite", "Stable", "Open", "No", "Illustrative – validate"],
         ["TRI-R016", "M&A & integration", "Acquisitions fail to deliver expected synergies", "OBJ-01; OBJ-04", "PIL-01; PIL-02; PIL-03", "EBITDA; Multiple; Cash/NIBD", "3.2.3; 3.3.8; 3.5.1", "SBD-P08; SBD-P12", "Due diligence, integration planning or ownership of synergies is insufficient", "An acquired business is not integrated effectively", "Synergies are delayed, costs increase and group governance remains fragmented", "Trond V. Thomson", "", "All units", "1–3 years", "Medium", 4, 4, 3, 4, 2, 3, "Outside appetite", "Stable", "Treatment in progress", "Yes", "Illustrative – validate"],
     ], risk_cols)
@@ -573,7 +573,7 @@ def migrate_existing_data():
             "Trigger / inputs": "Approved business cases; investment decisions; initiative milestones; actual financial and operating results",
             "Main activities": "Perform post-investment reviews; track synergies and value bridges; assess portfolio performance; recommend continuation, correction, expansion, divestment or termination",
             "Outputs": "Value-realization review; strategic portfolio recommendations; CEO, board and owner reporting",
-            "Interfaces": "CEO; Finance; Commercial; Vessel Operations; Technical & HSEQ; Legal & Compliance; operating companies",
+            "Interfaces": "CEO; Finance; Commercial; Vessel Operations; HSEQ; Legal & Compliance; operating companies",
             "Review frequency": "Quarterly",
             "S&BD Manual section": "4.13",
         })
@@ -1462,7 +1462,7 @@ _AGENDA_SEED = [
     (_C[2], '1.1 EBITDA', '2.1 Organic EBITDA Growth', 'Our value proposition: vessels as service platforms – what they deliver to farmers, and how we operate them', '3.1.2; 3.1.4; 3.1.5', 'Vessel Operations', '', 25,
      'Vessel segments – wellboats, harvest and stun & bleed vessels, premium and standard service vessels, feed carriers; what each does for the farmer through the production cycle; the fleet by region; how Vessel Operations runs the fleet – organisation, crews, planning and day-to-day follow-up',
      'No economics here – introduce the vessels and the services. Consider a short vessel film'),
-    (_C[2], '1.2 Multiple', '2.3 Multiple Expansion', 'Safety, fish welfare, environment and the technical standard of our fleet', '3.3.10; 3.3.5', 'Technical & HSEQ', '', 20,
+    (_C[2], '1.2 Multiple', '2.3 Multiple Expansion', 'Safety, fish welfare and the environment', '3.3.10', 'HSEQ', '', 20,
      'LTIF/TRIF/SIF; fish welfare; emissions; technical standard and condition of the fleet',
      ''),
     ('Break', '', '', 'Break', '', '', '', 15,
@@ -1477,7 +1477,7 @@ _AGENDA_SEED = [
     (_C[3], '1.1 EBITDA', '2.1 Organic EBITDA Growth', 'Global yard outlook: capacity, prices and the China option – the framework for newbuild prices and TC re-rating', '', '', '', 15,
      'Answer to the yard-price challenge: global yard capacity and price benchmarks by region; the China construction plan and its effect on newbuild prices; yard comparison (e.g. China vs Zamakona NB809, incl. finance and guarantees); newbuild-parity TC under different yard prices and yard indexation',
      'Sets the newbuild price used for TC re-rating in chapter 5 and the newbuild program in Growth'),
-    (_C[3], '1.3 Cash', '2.4 Cash Conversion', 'Maintenance capex and our local maintenance yard strategy: keeping the fleet available and cost-efficient', '3.4.2', 'Vessel Operations', '', 15,
+    (_C[3], '1.3 Cash · 1.2 Multiple', '2.4 Cash Conversion · 2.3 Multiple Expansion', 'Maintenance capex, the technical standard of our fleet and our local maintenance yard strategy: keeping the fleet available, in class and cost-efficient', '3.4.2; 3.3.5', 'Vessel Operations', '', 15,
      'Maintenance capex by vessel and year; docking and survey plan; why maintenance uses local yards close to where the vessels operate; availability and off-hire around dockings',
      'A different strategy from newbuilding: local yards for maintenance vs a global footprint for expansion. Same capex source as the long-term vessel plan'),
     (_C[4], '1.2 Multiple · 1.3 Cash', '2.3 Multiple Expansion · 2.4 Cash Conversion', 'Setting the stage: earnings quality, reporting and how our EBITDA turns into cash', '3.3.4; 3.3.7; 3.4.1; 3.4.3; 3.4.4; 3.4.5; 3.4.6', 'Finance', '', 10,
